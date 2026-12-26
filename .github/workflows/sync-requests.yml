@@ -1,0 +1,69 @@
+# Copies the item names you request in the app (stored in Firebase) into requests.json,
+# so the scheduled price refresh knows what to add. Runs daily and can also be run by hand
+# from the Actions tab. Needs three repository secrets (see README step 6):
+#   FIREBASE_API_KEY, FIREBASE_PROJECT_ID, HOUSEHOLD_CODE
+name: Sync requested items
+
+on:
+  schedule:
+    - cron: "17 18 * * *"   # 18:17 UTC = 4:17am Brisbane, before the price refresh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read requests from Firebase
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          HOUSEHOLD_CODE: ${{ secrets.HOUSEHOLD_CODE }}
+        run: |
+          cat > sync.mjs <<'EOF'
+          import { writeFileSync, readFileSync, existsSync } from "node:fs";
+          const { FIREBASE_API_KEY: key, FIREBASE_PROJECT_ID: project, HOUSEHOLD_CODE: code } = process.env;
+          if (!key || !project || !code) { console.error("Missing a repository secret (see README step 6)"); process.exit(1); }
+
+          // 1. Sign in anonymously, the same way the app does
+          const auth = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${key}`, {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true })
+          });
+          if (!auth.ok) { console.error("Sign-in failed", auth.status, await auth.text()); process.exit(1); }
+          const { idToken } = await auth.json();
+
+          // 2. Read the household record
+          const res = await fetch(`https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/households/${encodeURIComponent(code)}`, {
+            headers: { Authorization: `Bearer ${idToken}` }
+          });
+          if (!res.ok) { console.error("Read failed", res.status, await res.text()); process.exit(1); }
+          const doc = await res.json();
+
+          // 3. Keep only the request id, item name and date (nothing else leaves Firebase)
+          const fields = doc.fields?.requests?.mapValue?.fields || {};
+          const requests = Object.values(fields).map(v => v.mapValue?.fields || {}).map(f => ({
+            id: f.id?.stringValue, name: f.name?.stringValue,
+            at: Number(f.at?.integerValue ?? f.at?.doubleValue ?? 0)
+          })).filter(r => r.id && r.name).sort((a, b) => a.at - b.at);
+
+          const out = JSON.stringify({ requests }, null, 1) + "\n";
+          const before = existsSync("requests.json") ? readFileSync("requests.json", "utf8") : "";
+          if (out !== before) { writeFileSync("requests.json", out); console.log(`Saved ${requests.length} request(s)`); }
+          else console.log("No change");
+          EOF
+          node sync.mjs
+          rm sync.mjs
+
+      - name: Save changes
+        run: |
+          if [ -n "$(git status --porcelain requests.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add requests.json
+            git commit -m "Sync requested items"
+            git push
+          fi
