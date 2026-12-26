@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-26",
  "area": "Brisbane (Logan to CBD)",
  "note": "Prices are refreshed in daily batches by a scheduled task: Coles and Woolworths online prices and Aldi's website prices. Items marked 'Price coming' are queued for the next refresh. Prices can differ in store.",
  "items": [
@@ -34,12 +34,12 @@
      "id": "aldi-a2-milk-2l",
      "store": "aldi",
      "product": "a2 Milk Full Cream 2L",
-     "price": null,
+     "price": 7.29,
      "was": null,
-     "unit": "",
+     "unit": "$3.65 / L",
      "special": false,
-     "note": "Price coming in the next refresh",
-     "checked": null
+     "note": "",
+     "checked": "2026-12-26"
     }
    ],
    "history": {
@@ -53,6 +53,12 @@
      {
       "d": "2026-12-16",
       "p": 7.3
+     }
+    ],
+    "aldi-a2-milk-2l": [
+     {
+      "d": "2026-12-26",
+      "p": 7.29
      }
     ]
    }
@@ -88,12 +94,12 @@
      "id": "aldi-milk-2l",
      "store": "aldi",
      "product": "Farmdale Full Cream Milk 2L",
-     "price": null,
+     "price": 3.39,
      "was": null,
-     "unit": "",
+     "unit": "$1.70 / L",
      "special": false,
-     "note": "Price coming in the next refresh",
-     "checked": null
+     "note": "",
+     "checked": "2026-12-26"
     }
    ],
    "history": {
@@ -107,6 +113,12 @@
      {
       "d": "2026-12-16",
       "p": 3.4
+     }
+    ],
+    "aldi-milk-2l": [
+     {
+      "d": "2026-12-26",
+      "p": 3.39
      }
     ]
    }
@@ -141,13 +153,13 @@
     {
      "id": "aldi-lf-milk-2l",
      "store": "aldi",
-     "product": "Lactose Free Milk 2L",
-     "price": null,
+     "product": "Farmdale Lactose Free Full Cream Milk 2L",
+     "price": 4.79,
      "was": null,
-     "unit": "",
+     "unit": "$2.40 / L",
      "special": false,
-     "note": "Price coming in the next refresh",
-     "checked": null
+     "note": "",
+     "checked": "2026-12-26"
     }
    ],
    "history": {
@@ -161,6 +173,12 @@
      {
       "d": "2026-12-16",
       "p": 5.15
+     }
+    ],
+    "aldi-lf-milk-2l": [
+     {
+      "d": "2026-12-26",
+      "p": 4.79
      }
     ]
    }
@@ -303,13 +321,13 @@
     {
      "id": "aldi-fr-eggs-12",
      "store": "aldi",
-     "product": "Free Range Eggs 12 pack 700g (Aldi brand)",
-     "price": null,
+     "product": "Lodge Farms Free Range Eggs 700g",
+     "price": 6.19,
      "was": null,
-     "unit": "",
+     "unit": "$0.88 / 100g",
      "special": false,
-     "note": "Price coming in the next refresh",
-     "checked": null
+     "note": "Pack count not shown online",
+     "checked": "2026-12-26"
     }
    ],
    "history": {
@@ -323,6 +341,12 @@
      {
       "d": "2026-12-16",
       "p": 7.6
+     }
+    ],
+    "aldi-fr-eggs-12": [
+     {
+      "d": "2026-12-26",
+      "p": 6.19
      }
     ]
    }
@@ -739,16 +763,23 @@
     {
      "id": "aldi-cream-cheese-block-250g",
      "store": "aldi",
-     "product": "Cream Cheese Block 250g (Aldi brand)",
-     "price": null,
+     "product": "Westacre Cream Cheese Block 250g",
+     "price": 3.09,
      "was": null,
-     "unit": "",
+     "unit": "$12.36 / kg",
      "special": false,
-     "note": "Price coming in the next refresh",
-     "checked": null
+     "note": "",
+     "checked": "2026-12-26"
     }
    ],
-   "history": {}
+   "history": {
+    "aldi-cream-cheese-block-250g": [
+     {
+      "d": "2026-12-26",
+      "p": 3.09
+     }
+    ]
+   }
   },
   {
    "id": "salted-butter-250g",
@@ -862,16 +893,23 @@
     {
      "id": "aldi-cage-free-eggs-12-pack-700g",
      "store": "aldi",
-     "product": "Cage Free Eggs 12 pack 700g (Aldi brand)",
-     "price": null,
+     "product": "Lodge Farms Barn Laid Eggs 700g",
+     "price": 5.19,
      "was": null,
-     "unit": "",
+     "unit": "$0.74 / 100g",
      "special": false,
-     "note": "Price coming in the next refresh",
-     "checked": null
+     "note": "Pack count not shown online",
+     "checked": "2026-12-26"
     }
    ],
-   "history": {}
+   "history": {
+    "aldi-cage-free-eggs-12-pack-700g": [
+     {
+      "d": "2026-12-26",
+      "p": 5.19
+     }
+    ]
+   }
   },
   {
    "id": "beef-mince-500g",

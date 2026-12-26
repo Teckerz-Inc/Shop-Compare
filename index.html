@@ -55,6 +55,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 0 rgba(59,43,31,.04)}
   .row{display:flex;align-items:center;gap:10px}
   .grow{flex:1;min-width:0}
+  .pic{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1;background:#fff;border:1px solid var(--line);border-radius:12px}
   .muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
   .price{font-variant-numeric:tabular-nums;font-weight:700}
   .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
@@ -416,6 +417,7 @@ function renderList(){
       ].filter(Boolean).join(" ");
       return `<div class="li ${e.done ? "done" : ""}">
         <button class="chk" data-done="${esc(id)}" aria-label="Tick off">${e.done ? "✓" : ""}</button>
+        ${itemPic(item)}
         <div class="grow" data-open="${esc(id)}" style="cursor:pointer">
           <div class="nm">${esc(item.name)}</div>
           <div class="tiny muted">${opt && opt.price != null ? esc(opt.product) : "Tap to enter a price"}</div>
@@ -462,6 +464,30 @@ function renderBrowse(){
   const qi = $("#q");
   qi.addEventListener("input", () => { browseQuery = qi.value; const pos = qi.selectionStart; renderBrowse(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
 }
+/* a small picture for each item: matched on the name first, then the category */
+const PICS = [
+  [/choc chips/,"🍫"],[/cookie|tim tam/,"🍪"],[/popcorn|popping/,"🍿"],[/water cracker|rice cracker/,"🍘"],[/tuna/,"🐟"],[/sweet chilli/,"🌶️"],[/cling wrap/,"📦"],[/spreadable/,"🧈"],[/\bjam\b/,"🍯"],
+  [/ice cream/,"🍨"],[/peanut butter/,"🥜"],[/stock\b/,"🍲"],[/coca.?cola/,"🥤"],[/juice/,"🧃"],[/water\b/,"💧"],[/cordial/,"🍹"],
+  [/toilet paper|paper towel/,"🧻"],[/toilet cleaner|surface spray/,"🧴"],[/toothpaste|toothbrush/,"🪥"],[/razor/,"🪒"],[/sunscreen/,"🌞"],[/sponge/,"🧽"],[/bin liner/,"🗑️"],[/laundry|softener/,"🧺"],[/dishwash/,"🍽️"],[/tissue|cotton/,"🤧"],[/shampoo|conditioner|body wash|hand wash|deodorant/,"🧴"],
+  [/frozen pizza/,"🍕"],[/dumpling/,"🥟"],[/chips/,"🍟"],[/frozen berries|strawberr(y|ies)/,"🍓"],[/blueberr/,"🫐"],[/frozen peas|frozen mixed/,"🫛"],
+  [/banana/,"🍌"],[/apple/,"🍎"],[/orange/,"🍊"],[/grapes/,"🍇"],[/lemon/,"🍋"],[/avocado/,"🥑"],[/potato chips/,"🥔"],[/sweet potato/,"🍠"],[/potato/,"🥔"],[/onion/,"🧅"],[/carrot/,"🥕"],[/diced tomatoes|passata|tomato paste|tomato sauce|pasta sauce/,"🥫"],[/tomato/,"🍅"],[/lettuce|spinach/,"🥬"],[/broccoli/,"🥦"],[/cucumber|zucchini/,"🥒"],[/capsicum/,"🫑"],[/mushroom/,"🍄"],[/garlic/,"🧄"],[/pumpkin/,"🎃"],[/corn cob/,"🌽"],
+  [/yoghurt|yogurt/,"🥣"],[/cheese|parmesan/,"🧀"],[/butter|margarine/,"🧈"],[/egg(s)?\b(?!.*mayo)/,"🥚"],[/milk chocolate|choc|cocoa/,"🍫"],[/milk|cream|milo/,"🥛"],
+  [/bacon|ham\b/,"🥓"],[/sausage/,"🌭"],[/chicken/,"🍗"],[/salmon|fish|tuna/,"🐟"],[/beef|pork|lamb/,"🥩"],
+  [/wrap\b|wraps|taco/,"🌮"],[/crumpet|muffin/,"🧇"],[/rolls/,"🥖"],[/bread/,"🍞"],
+  [/rice cracker|water cracker/,"🍘"],[/rice/,"🍚"],[/spaghetti|pasta|penne|lasagne|noodle/,"🍝"],[/flour|oats|weet|flakes|muesli/,"🌾"],[/sugar|salt\b|pepper|soda|baking powder|vanilla/,"🧂"],[/baking paper|foil|cling|zip lock/,"📦"],[/honey|jam|vegemite/,"🍯"],[/oil/,"🫒"],[/sauce|mayonnaise/,"🥫"],[/bean/,"🫘"],[/coffee|tea bag/,"☕"],[/popcorn|popping/,"🍿"],[/cookie|tim tam/,"🍪"],[/nuts/,"🥜"]
+];
+const CAT_PICS = { Dairy:"🥛", Meat:"🥩", Bakery:"🍞", Baking:"🧁", Pantry:"🥫", Snacks:"🍿", "Fruit & Veg":"🥗", Frozen:"❄️", Drinks:"🥤", Household:"🧽", "Personal Care":"🧴" };
+function itemPic(item){
+  const n = (item.name || "").toLowerCase();
+  const hit = PICS.find(([re]) => re.test(n));
+  return `<span class="pic" aria-hidden="true">${hit ? hit[1] : CAT_PICS[item.category] || "🛒"}</span>`;
+}
+/* how old a price is, so an out of date one stands out */
+function priceAge(o){
+  if (!o || !o.checked) return "";
+  const old = Date.now() - new Date(o.checked + "T00:00:00").getTime() > 8 * 864e5;
+  return `<div class="tiny ${old ? "" : "muted"}"${old ? ' style="color:var(--warn)"' : ""}>Price as at ${fmtDate(o.checked)}${old ? ", may be out of date" : ""}</div>`;
+}
 function itemRow(item){
   const rec = recommended(item);
   const isPref = rec && state.prefs[item.id] === rec.id;
@@ -476,10 +502,12 @@ function itemRow(item){
     : `<div class="rec-line muted">${item.requested ? "Prices requested, coming in the next refresh" : item.options.some(o => o.price != null) ? "No prices at the stores you're shopping at" : "Prices coming in the next refresh"}</div>`;
   return `<div class="card">
     <div class="row" style="align-items:flex-start">
+      <span data-open="${esc(item.id)}" style="cursor:pointer">${itemPic(item)}</span>
       <div class="grow" data-open="${esc(item.id)}" style="cursor:pointer">
         <div style="font-weight:700">${esc(item.name)} ${state.regulars[item.id] ? '<span class="tag reg">Regular</span>' : ""} ${item.requested ? '<span class="tag special">Requested</span>' : item.custom ? '<span class="tag manual">Your item</span>' : ""}</div>
         ${recLine}
         <div class="chips3">${chips}</div>
+        ${rec && rec.price != null ? priceAge(rec) : ""}
       </div>
       <button class="btn sm ${onList ? "" : "primary"}" data-add="${esc(item.id)}">${onList ? "✓ Added" : "Add"}</button>
     </div>
