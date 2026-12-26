@@ -1,105 +1,7032 @@
 {
-  "updated": "2026-12-16",
-  "area": "Brisbane (Logan to CBD)",
-  "note": "Coles and Woolworths prices are their online prices as tracked by Grocerize on 16/12/2026. Aldi prices are not filled in yet; the first scheduled refresh will add them where Aldi publishes them. Prices can differ in store.",
-  "items": [
+ "updated": "2026-12-16",
+ "area": "Brisbane (Logan to CBD)",
+ "note": "Prices are refreshed in daily batches by a scheduled task: Coles and Woolworths online prices and Aldi's website prices. Items marked 'Price coming' are queued for the next refresh. Prices can differ in store.",
+ "items": [
+  {
+   "id": "a2-milk-2l",
+   "name": "a2 Full Cream Milk 2L",
+   "category": "Dairy",
+   "options": [
     {
-      "id": "a2-milk-2l",
-      "name": "a2 Full Cream Milk 2L",
-      "category": "Dairy",
-      "options": [
-        { "id": "coles-a2-milk-2l", "store": "coles", "product": "a2 Milk Full Cream 2L", "price": 7.30, "was": null, "unit": "$3.65 / L", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "woolworths-a2-milk-2l", "store": "woolworths", "product": "a2 Milk Full Cream 2L", "price": 7.30, "was": null, "unit": "$3.65 / L", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "aldi-a2-milk-2l", "store": "aldi", "product": "a2 Milk Full Cream 2L", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-a2-milk-2l": [ { "d": "2026-12-16", "p": 7.30 } ],
-        "woolworths-a2-milk-2l": [ { "d": "2026-12-16", "p": 7.30 } ]
-      }
+     "id": "coles-a2-milk-2l",
+     "store": "coles",
+     "product": "a2 Milk Full Cream 2L",
+     "price": 7.3,
+     "was": null,
+     "unit": "$3.65 / L",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
     },
     {
-      "id": "milk-full-cream-2l",
-      "name": "Full Cream Milk 2L (store brand)",
-      "category": "Dairy",
-      "options": [
-        { "id": "coles-milk-2l", "store": "coles", "product": "Coles Full Cream Milk 2L", "price": 3.40, "was": null, "unit": "$1.70 / L", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "woolworths-milk-2l", "store": "woolworths", "product": "Woolworths Full Cream Milk 2L", "price": 3.40, "was": null, "unit": "$1.70 / L", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "aldi-milk-2l", "store": "aldi", "product": "Farmdale Full Cream Milk 2L", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-milk-2l": [ { "d": "2026-12-16", "p": 3.40 } ],
-        "woolworths-milk-2l": [ { "d": "2026-12-16", "p": 3.40 } ]
-      }
+     "id": "woolworths-a2-milk-2l",
+     "store": "woolworths",
+     "product": "a2 Milk Full Cream 2L",
+     "price": 7.3,
+     "was": null,
+     "unit": "$3.65 / L",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
     },
     {
-      "id": "lactose-free-milk-2l",
-      "name": "Lactose Free Full Cream Milk 2L (store brand)",
-      "category": "Dairy",
-      "options": [
-        { "id": "coles-lf-milk-2l", "store": "coles", "product": "Coles Lactose Free Full Cream Milk 2L", "price": 5.20, "was": null, "unit": "$2.60 / L", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "woolworths-lf-milk-2l", "store": "woolworths", "product": "Woolworths Lactose Free Full Cream Milk 2L", "price": 5.15, "was": null, "unit": "$2.58 / L", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "aldi-lf-milk-2l", "store": "aldi", "product": "Lactose Free Milk 2L", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-lf-milk-2l": [ { "d": "2026-12-16", "p": 5.20 } ],
-        "woolworths-lf-milk-2l": [ { "d": "2026-12-16", "p": 5.15 } ]
-      }
-    },
-    {
-      "id": "bega-tasty-500g",
-      "name": "Bega Tasty Cheese Block 500g",
-      "category": "Dairy",
-      "options": [
-        { "id": "coles-bega-tasty-500g", "store": "coles", "product": "Bega Tasty Block 500g", "price": 11.20, "was": null, "unit": "$22.40 / kg", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "woolworths-bega-tasty-500g", "store": "woolworths", "product": "Bega Tasty Block 500g", "price": 11.20, "was": null, "unit": "$22.40 / kg", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "aldi-tasty-500g", "store": "aldi", "product": "Tasty Cheese Block 500g (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-bega-tasty-500g": [ { "d": "2026-12-16", "p": 11.20 } ],
-        "woolworths-bega-tasty-500g": [ { "d": "2026-12-16", "p": 11.20 } ]
-      }
-    },
-    {
-      "id": "western-star-supersoft-500g",
-      "name": "Western Star Spreadable Supersoft 500g",
-      "category": "Dairy",
-      "options": [
-        { "id": "coles-ws-supersoft-500g", "store": "coles", "product": "Western Star Spreadable Supersoft 500g", "price": 8.50, "was": null, "unit": "$1.70 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "woolworths-ws-supersoft-500g", "store": "woolworths", "product": "Western Star Spreadable Supersoft 500g", "price": 8.50, "was": null, "unit": "$1.70 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "aldi-spreadable-500g", "store": "aldi", "product": "Spreadable Butter 500g (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-ws-supersoft-500g": [ { "d": "2026-12-16", "p": 8.50 } ],
-        "woolworths-ws-supersoft-500g": [ { "d": "2026-12-16", "p": 8.50 } ]
-      }
-    },
-    {
-      "id": "free-range-eggs-12",
-      "name": "Free Range Eggs 12 pack 700g",
-      "category": "Dairy",
-      "options": [
-        { "id": "coles-fr-eggs-12", "store": "coles", "product": "Coles Free Range Eggs 12 pack 700g", "price": 6.90, "was": null, "unit": "$0.99 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "woolworths-openrange-eggs-12", "store": "woolworths", "product": "Open Range Extra Large Free Range Eggs 12 pack 700g", "price": 7.60, "was": null, "unit": "$1.09 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
-        { "id": "aldi-fr-eggs-12", "store": "aldi", "product": "Free Range Eggs 12 pack 700g (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-fr-eggs-12": [ { "d": "2026-12-16", "p": 6.90 } ],
-        "woolworths-openrange-eggs-12": [ { "d": "2026-12-16", "p": 7.60 } ]
-      }
-    },
-    {
-      "id": "chicken-breast-rspca",
-      "name": "RSPCA Chicken Breast Fillets",
-      "category": "Meat",
-      "options": [
-        { "id": "coles-chicken-breast-large", "store": "coles", "product": "Coles RSPCA Chicken Breast Fillets Large Pack approx. 1.4kg", "price": 15.40, "was": null, "unit": "$11.00 / kg", "special": false, "note": "Variable weight, priced per kg", "checked": "2026-12-16" },
-        { "id": "woolworths-chicken-breast-650g", "store": "woolworths", "product": "Woolworths RSPCA Chicken Breast Fillets 650g", "price": 9.40, "was": null, "unit": "$14.46 / kg", "special": true, "note": "2 for $16.00 ($8.00 each)", "checked": "2026-12-16" },
-        { "id": "aldi-chicken-breast", "store": "aldi", "product": "RSPCA Chicken Breast Fillets (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
-      ],
-      "history": {
-        "coles-chicken-breast-large": [ { "d": "2026-12-16", "p": 15.40 } ],
-        "woolworths-chicken-breast-650g": [ { "d": "2026-12-16", "p": 9.40 } ]
-      }
+     "id": "aldi-a2-milk-2l",
+     "store": "aldi",
+     "product": "a2 Milk Full Cream 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
     }
-  ]
+   ],
+   "history": {
+    "coles-a2-milk-2l": [
+     {
+      "d": "2026-12-16",
+      "p": 7.3
+     }
+    ],
+    "woolworths-a2-milk-2l": [
+     {
+      "d": "2026-12-16",
+      "p": 7.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "milk-full-cream-2l",
+   "name": "Full Cream Milk 2L (store brand)",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "coles-milk-2l",
+     "store": "coles",
+     "product": "Coles Full Cream Milk 2L",
+     "price": 3.4,
+     "was": null,
+     "unit": "$1.70 / L",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "woolworths-milk-2l",
+     "store": "woolworths",
+     "product": "Woolworths Full Cream Milk 2L",
+     "price": 3.4,
+     "was": null,
+     "unit": "$1.70 / L",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "aldi-milk-2l",
+     "store": "aldi",
+     "product": "Farmdale Full Cream Milk 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {
+    "coles-milk-2l": [
+     {
+      "d": "2026-12-16",
+      "p": 3.4
+     }
+    ],
+    "woolworths-milk-2l": [
+     {
+      "d": "2026-12-16",
+      "p": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "lactose-free-milk-2l",
+   "name": "Lactose Free Full Cream Milk 2L (store brand)",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "coles-lf-milk-2l",
+     "store": "coles",
+     "product": "Coles Lactose Free Full Cream Milk 2L",
+     "price": 5.2,
+     "was": null,
+     "unit": "$2.60 / L",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "woolworths-lf-milk-2l",
+     "store": "woolworths",
+     "product": "Woolworths Lactose Free Full Cream Milk 2L",
+     "price": 5.15,
+     "was": null,
+     "unit": "$2.58 / L",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "aldi-lf-milk-2l",
+     "store": "aldi",
+     "product": "Lactose Free Milk 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {
+    "coles-lf-milk-2l": [
+     {
+      "d": "2026-12-16",
+      "p": 5.2
+     }
+    ],
+    "woolworths-lf-milk-2l": [
+     {
+      "d": "2026-12-16",
+      "p": 5.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "bega-tasty-500g",
+   "name": "Bega Tasty Cheese Block 500g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "coles-bega-tasty-500g",
+     "store": "coles",
+     "product": "Bega Tasty Block 500g",
+     "price": 11.2,
+     "was": null,
+     "unit": "$22.40 / kg",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "woolworths-bega-tasty-500g",
+     "store": "woolworths",
+     "product": "Bega Tasty Block 500g",
+     "price": 11.2,
+     "was": null,
+     "unit": "$22.40 / kg",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "aldi-tasty-500g",
+     "store": "aldi",
+     "product": "Tasty Cheese Block 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {
+    "coles-bega-tasty-500g": [
+     {
+      "d": "2026-12-16",
+      "p": 11.2
+     }
+    ],
+    "woolworths-bega-tasty-500g": [
+     {
+      "d": "2026-12-16",
+      "p": 11.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "western-star-supersoft-500g",
+   "name": "Western Star Spreadable Supersoft 500g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "coles-ws-supersoft-500g",
+     "store": "coles",
+     "product": "Western Star Spreadable Supersoft 500g",
+     "price": 8.5,
+     "was": null,
+     "unit": "$1.70 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "woolworths-ws-supersoft-500g",
+     "store": "woolworths",
+     "product": "Western Star Spreadable Supersoft 500g",
+     "price": 8.5,
+     "was": null,
+     "unit": "$1.70 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "aldi-spreadable-500g",
+     "store": "aldi",
+     "product": "Spreadable Butter 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {
+    "coles-ws-supersoft-500g": [
+     {
+      "d": "2026-12-16",
+      "p": 8.5
+     }
+    ],
+    "woolworths-ws-supersoft-500g": [
+     {
+      "d": "2026-12-16",
+      "p": 8.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "free-range-eggs-12",
+   "name": "Free Range Eggs 12 pack 700g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "coles-fr-eggs-12",
+     "store": "coles",
+     "product": "Coles Free Range Eggs 12 pack 700g",
+     "price": 6.9,
+     "was": null,
+     "unit": "$0.99 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "woolworths-openrange-eggs-12",
+     "store": "woolworths",
+     "product": "Open Range Extra Large Free Range Eggs 12 pack 700g",
+     "price": 7.6,
+     "was": null,
+     "unit": "$1.09 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "aldi-fr-eggs-12",
+     "store": "aldi",
+     "product": "Free Range Eggs 12 pack 700g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {
+    "coles-fr-eggs-12": [
+     {
+      "d": "2026-12-16",
+      "p": 6.9
+     }
+    ],
+    "woolworths-openrange-eggs-12": [
+     {
+      "d": "2026-12-16",
+      "p": 7.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "chicken-breast-rspca",
+   "name": "RSPCA Chicken Breast Fillets",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "coles-chicken-breast-large",
+     "store": "coles",
+     "product": "Coles RSPCA Chicken Breast Fillets Large Pack approx. 1.4kg",
+     "price": 15.4,
+     "was": null,
+     "unit": "$11.00 / kg",
+     "special": false,
+     "note": "Variable weight, priced per kg",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "woolworths-chicken-breast-650g",
+     "store": "woolworths",
+     "product": "Woolworths RSPCA Chicken Breast Fillets 650g",
+     "price": 9.4,
+     "was": null,
+     "unit": "$14.46 / kg",
+     "special": true,
+     "note": "2 for $16.00 ($8.00 each)",
+     "checked": "2026-12-16"
+    },
+    {
+     "id": "aldi-chicken-breast",
+     "store": "aldi",
+     "product": "RSPCA Chicken Breast Fillets (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {
+    "coles-chicken-breast-large": [
+     {
+      "d": "2026-12-16",
+      "p": 15.4
+     }
+    ],
+    "woolworths-chicken-breast-650g": [
+     {
+      "d": "2026-12-16",
+      "p": 9.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "skim-milk-2l",
+   "name": "Skim Milk 2L",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-skim-milk-2l",
+     "store": "woolworths",
+     "product": "Woolworths Skim Milk 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-skim-milk-2l",
+     "store": "coles",
+     "product": "Coles Skim Milk 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-skim-milk-2l",
+     "store": "aldi",
+     "product": "Skim Milk 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "thickened-cream-300ml",
+   "name": "Thickened Cream 300ml",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-thickened-cream-300ml",
+     "store": "woolworths",
+     "product": "Woolworths Thickened Cream 300ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-thickened-cream-300ml",
+     "store": "coles",
+     "product": "Coles Thickened Cream 300ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-thickened-cream-300ml",
+     "store": "aldi",
+     "product": "Thickened Cream 300ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "sour-cream-300ml",
+   "name": "Sour Cream 300ml",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-sour-cream-300ml",
+     "store": "woolworths",
+     "product": "Woolworths Sour Cream 300ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-sour-cream-300ml",
+     "store": "coles",
+     "product": "Coles Sour Cream 300ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-sour-cream-300ml",
+     "store": "aldi",
+     "product": "Sour Cream 300ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "natural-greek-yoghurt-1kg",
+   "name": "Natural Greek Yoghurt 1kg",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-natural-greek-yoghurt-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Natural Greek Yoghurt 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-natural-greek-yoghurt-1kg",
+     "store": "coles",
+     "product": "Coles Natural Greek Yoghurt 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-natural-greek-yoghurt-1kg",
+     "store": "aldi",
+     "product": "Natural Greek Yoghurt 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tasty-cheese-block-1kg",
+   "name": "Tasty Cheese Block 1kg",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-tasty-cheese-block-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Tasty Cheese Block 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tasty-cheese-block-1kg",
+     "store": "coles",
+     "product": "Coles Tasty Cheese Block 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tasty-cheese-block-1kg",
+     "store": "aldi",
+     "product": "Tasty Cheese Block 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "shredded-pizza-cheese-500g",
+   "name": "Shredded Pizza Cheese 500g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-shredded-pizza-cheese-500g",
+     "store": "woolworths",
+     "product": "Woolworths Shredded Pizza Cheese 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-shredded-pizza-cheese-500g",
+     "store": "coles",
+     "product": "Coles Shredded Pizza Cheese 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-shredded-pizza-cheese-500g",
+     "store": "aldi",
+     "product": "Shredded Pizza Cheese 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cheese-slices-500g",
+   "name": "Cheese Slices 500g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-cheese-slices-500g",
+     "store": "woolworths",
+     "product": "Woolworths Cheese Slices 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cheese-slices-500g",
+     "store": "coles",
+     "product": "Coles Cheese Slices 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cheese-slices-500g",
+     "store": "aldi",
+     "product": "Cheese Slices 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "parmesan-grated-250g",
+   "name": "Parmesan Grated 250g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-parmesan-grated-250g",
+     "store": "woolworths",
+     "product": "Woolworths Parmesan Grated 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-parmesan-grated-250g",
+     "store": "coles",
+     "product": "Coles Parmesan Grated 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-parmesan-grated-250g",
+     "store": "aldi",
+     "product": "Parmesan Grated 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cream-cheese-block-250g",
+   "name": "Cream Cheese Block 250g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-cream-cheese-block-250g",
+     "store": "woolworths",
+     "product": "Woolworths Cream Cheese Block 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cream-cheese-block-250g",
+     "store": "coles",
+     "product": "Coles Cream Cheese Block 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cream-cheese-block-250g",
+     "store": "aldi",
+     "product": "Cream Cheese Block 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "salted-butter-250g",
+   "name": "Salted Butter 250g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-salted-butter-250g",
+     "store": "woolworths",
+     "product": "Woolworths Salted Butter 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-salted-butter-250g",
+     "store": "coles",
+     "product": "Coles Salted Butter 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-salted-butter-250g",
+     "store": "aldi",
+     "product": "Salted Butter 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "margarine-spread-500g",
+   "name": "Margarine Spread 500g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-margarine-spread-500g",
+     "store": "woolworths",
+     "product": "Woolworths Margarine Spread 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-margarine-spread-500g",
+     "store": "coles",
+     "product": "Coles Margarine Spread 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-margarine-spread-500g",
+     "store": "aldi",
+     "product": "Margarine Spread 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cage-free-eggs-12-pack-700g",
+   "name": "Cage Free Eggs 12 pack 700g",
+   "category": "Dairy",
+   "options": [
+    {
+     "id": "woolworths-cage-free-eggs-12-pack-700g",
+     "store": "woolworths",
+     "product": "Woolworths Cage Free Eggs 12 pack 700g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cage-free-eggs-12-pack-700g",
+     "store": "coles",
+     "product": "Coles Cage Free Eggs 12 pack 700g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cage-free-eggs-12-pack-700g",
+     "store": "aldi",
+     "product": "Cage Free Eggs 12 pack 700g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "beef-mince-500g",
+   "name": "Beef Mince 500g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-beef-mince-500g",
+     "store": "woolworths",
+     "product": "Woolworths Beef Mince 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-beef-mince-500g",
+     "store": "coles",
+     "product": "Coles Beef Mince 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-beef-mince-500g",
+     "store": "aldi",
+     "product": "Beef Mince 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "lean-beef-mince-1kg",
+   "name": "Lean Beef Mince 1kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-lean-beef-mince-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Lean Beef Mince 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-lean-beef-mince-1kg",
+     "store": "coles",
+     "product": "Coles Lean Beef Mince 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-lean-beef-mince-1kg",
+     "store": "aldi",
+     "product": "Lean Beef Mince 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "beef-rump-steak-per-kg",
+   "name": "Beef Rump Steak per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-beef-rump-steak-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Beef Rump Steak per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-beef-rump-steak-per-kg",
+     "store": "coles",
+     "product": "Coles Beef Rump Steak per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-beef-rump-steak-per-kg",
+     "store": "aldi",
+     "product": "Beef Rump Steak per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "beef-scotch-fillet-steak-per-kg",
+   "name": "Beef Scotch Fillet Steak per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-beef-scotch-fillet-steak-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Beef Scotch Fillet Steak per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-beef-scotch-fillet-steak-per-kg",
+     "store": "coles",
+     "product": "Coles Beef Scotch Fillet Steak per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-beef-scotch-fillet-steak-per-kg",
+     "store": "aldi",
+     "product": "Beef Scotch Fillet Steak per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "beef-sausages-1kg",
+   "name": "Beef Sausages 1kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-beef-sausages-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Beef Sausages 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-beef-sausages-1kg",
+     "store": "coles",
+     "product": "Coles Beef Sausages 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-beef-sausages-1kg",
+     "store": "aldi",
+     "product": "Beef Sausages 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "pork-sausages-500g",
+   "name": "Pork Sausages 500g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-pork-sausages-500g",
+     "store": "woolworths",
+     "product": "Woolworths Pork Sausages 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-pork-sausages-500g",
+     "store": "coles",
+     "product": "Coles Pork Sausages 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-pork-sausages-500g",
+     "store": "aldi",
+     "product": "Pork Sausages 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "chicken-thigh-fillets-per-kg",
+   "name": "Chicken Thigh Fillets per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-chicken-thigh-fillets-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Chicken Thigh Fillets per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-chicken-thigh-fillets-per-kg",
+     "store": "coles",
+     "product": "Coles Chicken Thigh Fillets per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-chicken-thigh-fillets-per-kg",
+     "store": "aldi",
+     "product": "Chicken Thigh Fillets per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "chicken-drumsticks-per-kg",
+   "name": "Chicken Drumsticks per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-chicken-drumsticks-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Chicken Drumsticks per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-chicken-drumsticks-per-kg",
+     "store": "coles",
+     "product": "Coles Chicken Drumsticks per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-chicken-drumsticks-per-kg",
+     "store": "aldi",
+     "product": "Chicken Drumsticks per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "chicken-wings-per-kg",
+   "name": "Chicken Wings per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-chicken-wings-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Chicken Wings per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-chicken-wings-per-kg",
+     "store": "coles",
+     "product": "Coles Chicken Wings per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-chicken-wings-per-kg",
+     "store": "aldi",
+     "product": "Chicken Wings per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "whole-chicken-per-kg",
+   "name": "Whole Chicken per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-whole-chicken-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Whole Chicken per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-whole-chicken-per-kg",
+     "store": "coles",
+     "product": "Coles Whole Chicken per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-whole-chicken-per-kg",
+     "store": "aldi",
+     "product": "Whole Chicken per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "chicken-mince-500g",
+   "name": "Chicken Mince 500g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-chicken-mince-500g",
+     "store": "woolworths",
+     "product": "Woolworths Chicken Mince 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-chicken-mince-500g",
+     "store": "coles",
+     "product": "Coles Chicken Mince 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-chicken-mince-500g",
+     "store": "aldi",
+     "product": "Chicken Mince 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "pork-loin-chops-per-kg",
+   "name": "Pork Loin Chops per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-pork-loin-chops-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Pork Loin Chops per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-pork-loin-chops-per-kg",
+     "store": "coles",
+     "product": "Coles Pork Loin Chops per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-pork-loin-chops-per-kg",
+     "store": "aldi",
+     "product": "Pork Loin Chops per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "pork-mince-500g",
+   "name": "Pork Mince 500g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-pork-mince-500g",
+     "store": "woolworths",
+     "product": "Woolworths Pork Mince 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-pork-mince-500g",
+     "store": "coles",
+     "product": "Coles Pork Mince 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-pork-mince-500g",
+     "store": "aldi",
+     "product": "Pork Mince 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "lamb-loin-chops-per-kg",
+   "name": "Lamb Loin Chops per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-lamb-loin-chops-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Lamb Loin Chops per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-lamb-loin-chops-per-kg",
+     "store": "coles",
+     "product": "Coles Lamb Loin Chops per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-lamb-loin-chops-per-kg",
+     "store": "aldi",
+     "product": "Lamb Loin Chops per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "lamb-leg-roast-per-kg",
+   "name": "Lamb Leg Roast per kg",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-lamb-leg-roast-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Lamb Leg Roast per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-lamb-leg-roast-per-kg",
+     "store": "coles",
+     "product": "Coles Lamb Leg Roast per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-lamb-leg-roast-per-kg",
+     "store": "aldi",
+     "product": "Lamb Leg Roast per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "middle-bacon-500g",
+   "name": "Middle Bacon 500g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-middle-bacon-500g",
+     "store": "woolworths",
+     "product": "Woolworths Middle Bacon 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-middle-bacon-500g",
+     "store": "coles",
+     "product": "Coles Middle Bacon 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-middle-bacon-500g",
+     "store": "aldi",
+     "product": "Middle Bacon 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "shortcut-bacon-250g",
+   "name": "Shortcut Bacon 250g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-shortcut-bacon-250g",
+     "store": "woolworths",
+     "product": "Woolworths Shortcut Bacon 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-shortcut-bacon-250g",
+     "store": "coles",
+     "product": "Coles Shortcut Bacon 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-shortcut-bacon-250g",
+     "store": "aldi",
+     "product": "Shortcut Bacon 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "ham-shaved-250g",
+   "name": "Ham Shaved 250g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-ham-shaved-250g",
+     "store": "woolworths",
+     "product": "Woolworths Ham Shaved 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-ham-shaved-250g",
+     "store": "coles",
+     "product": "Coles Ham Shaved 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-ham-shaved-250g",
+     "store": "aldi",
+     "product": "Ham Shaved 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "salmon-fillets-skin-on-240g",
+   "name": "Salmon Fillets Skin On 240g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-salmon-fillets-skin-on-240g",
+     "store": "woolworths",
+     "product": "Woolworths Salmon Fillets Skin On 240g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-salmon-fillets-skin-on-240g",
+     "store": "coles",
+     "product": "Coles Salmon Fillets Skin On 240g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-salmon-fillets-skin-on-240g",
+     "store": "aldi",
+     "product": "Salmon Fillets Skin On 240g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-crumbed-fish-fillets-425g",
+   "name": "Frozen Crumbed Fish Fillets 425g",
+   "category": "Meat",
+   "options": [
+    {
+     "id": "woolworths-frozen-crumbed-fish-fillets-425g",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Crumbed Fish Fillets 425g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-crumbed-fish-fillets-425g",
+     "store": "coles",
+     "product": "Coles Frozen Crumbed Fish Fillets 425g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-crumbed-fish-fillets-425g",
+     "store": "aldi",
+     "product": "Frozen Crumbed Fish Fillets 425g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "white-sandwich-bread-650g",
+   "name": "White Sandwich Bread 650g",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-white-sandwich-bread-650g",
+     "store": "woolworths",
+     "product": "Woolworths White Sandwich Bread 650g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-white-sandwich-bread-650g",
+     "store": "coles",
+     "product": "Coles White Sandwich Bread 650g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-white-sandwich-bread-650g",
+     "store": "aldi",
+     "product": "White Sandwich Bread 650g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "wholemeal-bread-650g",
+   "name": "Wholemeal Bread 650g",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-wholemeal-bread-650g",
+     "store": "woolworths",
+     "product": "Woolworths Wholemeal Bread 650g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-wholemeal-bread-650g",
+     "store": "coles",
+     "product": "Coles Wholemeal Bread 650g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-wholemeal-bread-650g",
+     "store": "aldi",
+     "product": "Wholemeal Bread 650g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "multigrain-bread-650g",
+   "name": "Multigrain Bread 650g",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-multigrain-bread-650g",
+     "store": "woolworths",
+     "product": "Woolworths Multigrain Bread 650g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-multigrain-bread-650g",
+     "store": "coles",
+     "product": "Coles Multigrain Bread 650g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-multigrain-bread-650g",
+     "store": "aldi",
+     "product": "Multigrain Bread 650g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "wraps-8-pack",
+   "name": "Wraps 8 pack",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-wraps-8-pack",
+     "store": "woolworths",
+     "product": "Woolworths Wraps 8 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-wraps-8-pack",
+     "store": "coles",
+     "product": "Coles Wraps 8 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-wraps-8-pack",
+     "store": "aldi",
+     "product": "Wraps 8 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "bread-rolls-6-pack",
+   "name": "Bread Rolls 6 pack",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-bread-rolls-6-pack",
+     "store": "woolworths",
+     "product": "Woolworths Bread Rolls 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-bread-rolls-6-pack",
+     "store": "coles",
+     "product": "Coles Bread Rolls 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-bread-rolls-6-pack",
+     "store": "aldi",
+     "product": "Bread Rolls 6 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "crumpets-6-pack",
+   "name": "Crumpets 6 pack",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-crumpets-6-pack",
+     "store": "woolworths",
+     "product": "Woolworths Crumpets 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-crumpets-6-pack",
+     "store": "coles",
+     "product": "Coles Crumpets 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-crumpets-6-pack",
+     "store": "aldi",
+     "product": "Crumpets 6 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "english-muffins-6-pack",
+   "name": "English Muffins 6 pack",
+   "category": "Bakery",
+   "options": [
+    {
+     "id": "woolworths-english-muffins-6-pack",
+     "store": "woolworths",
+     "product": "Woolworths English Muffins 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-english-muffins-6-pack",
+     "store": "coles",
+     "product": "Coles English Muffins 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-english-muffins-6-pack",
+     "store": "aldi",
+     "product": "English Muffins 6 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "plain-flour-1kg",
+   "name": "Plain Flour 1kg",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-plain-flour-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Plain Flour 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-plain-flour-1kg",
+     "store": "coles",
+     "product": "Coles Plain Flour 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-plain-flour-1kg",
+     "store": "aldi",
+     "product": "Plain Flour 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "self-raising-flour-1kg",
+   "name": "Self Raising Flour 1kg",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-self-raising-flour-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Self Raising Flour 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-self-raising-flour-1kg",
+     "store": "coles",
+     "product": "Coles Self Raising Flour 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-self-raising-flour-1kg",
+     "store": "aldi",
+     "product": "Self Raising Flour 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "white-sugar-2kg",
+   "name": "White Sugar 2kg",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-white-sugar-2kg",
+     "store": "woolworths",
+     "product": "Woolworths White Sugar 2kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-white-sugar-2kg",
+     "store": "coles",
+     "product": "Coles White Sugar 2kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-white-sugar-2kg",
+     "store": "aldi",
+     "product": "White Sugar 2kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "brown-sugar-1kg",
+   "name": "Brown Sugar 1kg",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-brown-sugar-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Brown Sugar 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-brown-sugar-1kg",
+     "store": "coles",
+     "product": "Coles Brown Sugar 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-brown-sugar-1kg",
+     "store": "aldi",
+     "product": "Brown Sugar 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "icing-sugar-mixture-500g",
+   "name": "Icing Sugar Mixture 500g",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-icing-sugar-mixture-500g",
+     "store": "woolworths",
+     "product": "Woolworths Icing Sugar Mixture 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-icing-sugar-mixture-500g",
+     "store": "coles",
+     "product": "Coles Icing Sugar Mixture 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-icing-sugar-mixture-500g",
+     "store": "aldi",
+     "product": "Icing Sugar Mixture 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "caster-sugar-1kg",
+   "name": "Caster Sugar 1kg",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-caster-sugar-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Caster Sugar 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-caster-sugar-1kg",
+     "store": "coles",
+     "product": "Coles Caster Sugar 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-caster-sugar-1kg",
+     "store": "aldi",
+     "product": "Caster Sugar 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "baking-powder-125g",
+   "name": "Baking Powder 125g",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-baking-powder-125g",
+     "store": "woolworths",
+     "product": "Woolworths Baking Powder 125g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-baking-powder-125g",
+     "store": "coles",
+     "product": "Coles Baking Powder 125g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-baking-powder-125g",
+     "store": "aldi",
+     "product": "Baking Powder 125g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "bicarbonate-soda-500g",
+   "name": "Bicarbonate Soda 500g",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-bicarbonate-soda-500g",
+     "store": "woolworths",
+     "product": "Woolworths Bicarbonate Soda 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-bicarbonate-soda-500g",
+     "store": "coles",
+     "product": "Coles Bicarbonate Soda 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-bicarbonate-soda-500g",
+     "store": "aldi",
+     "product": "Bicarbonate Soda 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "vanilla-essence-100ml",
+   "name": "Vanilla Essence 100ml",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-vanilla-essence-100ml",
+     "store": "woolworths",
+     "product": "Woolworths Vanilla Essence 100ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-vanilla-essence-100ml",
+     "store": "coles",
+     "product": "Coles Vanilla Essence 100ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-vanilla-essence-100ml",
+     "store": "aldi",
+     "product": "Vanilla Essence 100ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cocoa-powder-200g",
+   "name": "Cocoa Powder 200g",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-cocoa-powder-200g",
+     "store": "woolworths",
+     "product": "Woolworths Cocoa Powder 200g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cocoa-powder-200g",
+     "store": "coles",
+     "product": "Coles Cocoa Powder 200g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cocoa-powder-200g",
+     "store": "aldi",
+     "product": "Cocoa Powder 200g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "choc-chips-250g",
+   "name": "Choc Chips 250g",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-choc-chips-250g",
+     "store": "woolworths",
+     "product": "Woolworths Choc Chips 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-choc-chips-250g",
+     "store": "coles",
+     "product": "Coles Choc Chips 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-choc-chips-250g",
+     "store": "aldi",
+     "product": "Choc Chips 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cornflour-300g",
+   "name": "Cornflour 300g",
+   "category": "Baking",
+   "options": [
+    {
+     "id": "woolworths-cornflour-300g",
+     "store": "woolworths",
+     "product": "Woolworths Cornflour 300g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cornflour-300g",
+     "store": "coles",
+     "product": "Coles Cornflour 300g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cornflour-300g",
+     "store": "aldi",
+     "product": "Cornflour 300g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "white-rice-1kg",
+   "name": "White Rice 1kg",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-white-rice-1kg",
+     "store": "woolworths",
+     "product": "Woolworths White Rice 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-white-rice-1kg",
+     "store": "coles",
+     "product": "Coles White Rice 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-white-rice-1kg",
+     "store": "aldi",
+     "product": "White Rice 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "jasmine-rice-1kg",
+   "name": "Jasmine Rice 1kg",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-jasmine-rice-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Jasmine Rice 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-jasmine-rice-1kg",
+     "store": "coles",
+     "product": "Coles Jasmine Rice 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-jasmine-rice-1kg",
+     "store": "aldi",
+     "product": "Imperial Grain Jasmine Rice 1kg",
+     "price": 2.99,
+     "was": null,
+     "unit": "$2.99 / kg",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-26"
+    }
+   ],
+   "history": {
+    "aldi-jasmine-rice-1kg": [
+     {
+      "d": "2026-12-26",
+      "p": 2.99
+     }
+    ]
+   }
+  },
+  {
+   "id": "basmati-rice-1kg",
+   "name": "Basmati Rice 1kg",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-basmati-rice-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Basmati Rice 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-basmati-rice-1kg",
+     "store": "coles",
+     "product": "Coles Basmati Rice 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-basmati-rice-1kg",
+     "store": "aldi",
+     "product": "Imperial Grain Basmati Rice 1kg",
+     "price": 3.99,
+     "was": null,
+     "unit": "$3.99 / kg",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-26"
+    }
+   ],
+   "history": {
+    "aldi-basmati-rice-1kg": [
+     {
+      "d": "2026-12-26",
+      "p": 3.99
+     }
+    ]
+   }
+  },
+  {
+   "id": "spaghetti-500g",
+   "name": "Spaghetti 500g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-spaghetti-500g",
+     "store": "woolworths",
+     "product": "Woolworths Spaghetti 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-spaghetti-500g",
+     "store": "coles",
+     "product": "Coles Spaghetti 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-spaghetti-500g",
+     "store": "aldi",
+     "product": "Spaghetti 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "penne-pasta-500g",
+   "name": "Penne Pasta 500g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-penne-pasta-500g",
+     "store": "woolworths",
+     "product": "Woolworths Penne Pasta 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-penne-pasta-500g",
+     "store": "coles",
+     "product": "Coles Penne Pasta 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-penne-pasta-500g",
+     "store": "aldi",
+     "product": "Penne Pasta 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "lasagne-sheets-250g",
+   "name": "Lasagne Sheets 250g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-lasagne-sheets-250g",
+     "store": "woolworths",
+     "product": "Woolworths Lasagne Sheets 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-lasagne-sheets-250g",
+     "store": "coles",
+     "product": "Coles Lasagne Sheets 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-lasagne-sheets-250g",
+     "store": "aldi",
+     "product": "Lasagne Sheets 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "pasta-sauce-500g",
+   "name": "Pasta Sauce 500g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-pasta-sauce-500g",
+     "store": "woolworths",
+     "product": "Woolworths Pasta Sauce 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-pasta-sauce-500g",
+     "store": "coles",
+     "product": "Coles Pasta Sauce 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-pasta-sauce-500g",
+     "store": "aldi",
+     "product": "Pasta Sauce 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "passata-700g",
+   "name": "Passata 700g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-passata-700g",
+     "store": "woolworths",
+     "product": "Woolworths Passata 700g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-passata-700g",
+     "store": "coles",
+     "product": "Coles Passata 700g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-passata-700g",
+     "store": "aldi",
+     "product": "Passata 700g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "diced-tomatoes-400g",
+   "name": "Diced Tomatoes 400g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-diced-tomatoes-400g",
+     "store": "woolworths",
+     "product": "Woolworths Diced Tomatoes 400g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-diced-tomatoes-400g",
+     "store": "coles",
+     "product": "Coles Diced Tomatoes 400g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-diced-tomatoes-400g",
+     "store": "aldi",
+     "product": "Remano Italian Diced Tomatoes 400g",
+     "price": 0.95,
+     "was": null,
+     "unit": "$0.24 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-26"
+    }
+   ],
+   "history": {
+    "aldi-diced-tomatoes-400g": [
+     {
+      "d": "2026-12-26",
+      "p": 0.95
+     }
+    ]
+   }
+  },
+  {
+   "id": "tomato-paste-500g",
+   "name": "Tomato Paste 500g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-tomato-paste-500g",
+     "store": "woolworths",
+     "product": "Woolworths Tomato Paste 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tomato-paste-500g",
+     "store": "coles",
+     "product": "Coles Tomato Paste 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tomato-paste-500g",
+     "store": "aldi",
+     "product": "Tomato Paste 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tomato-sauce-500ml",
+   "name": "Tomato Sauce 500ml",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-tomato-sauce-500ml",
+     "store": "woolworths",
+     "product": "Woolworths Tomato Sauce 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tomato-sauce-500ml",
+     "store": "coles",
+     "product": "Coles Tomato Sauce 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tomato-sauce-500ml",
+     "store": "aldi",
+     "product": "Tomato Sauce 500ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "bbq-sauce-500ml",
+   "name": "BBQ Sauce 500ml",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-bbq-sauce-500ml",
+     "store": "woolworths",
+     "product": "Woolworths BBQ Sauce 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-bbq-sauce-500ml",
+     "store": "coles",
+     "product": "Coles BBQ Sauce 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-bbq-sauce-500ml",
+     "store": "aldi",
+     "product": "BBQ Sauce 500ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "whole-egg-mayonnaise-400g",
+   "name": "Whole Egg Mayonnaise 400g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-whole-egg-mayonnaise-400g",
+     "store": "woolworths",
+     "product": "Woolworths Whole Egg Mayonnaise 400g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-whole-egg-mayonnaise-400g",
+     "store": "coles",
+     "product": "Coles Whole Egg Mayonnaise 400g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-whole-egg-mayonnaise-400g",
+     "store": "aldi",
+     "product": "Whole Egg Mayonnaise 400g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "soy-sauce-250ml",
+   "name": "Soy Sauce 250ml",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-soy-sauce-250ml",
+     "store": "woolworths",
+     "product": "Woolworths Soy Sauce 250ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-soy-sauce-250ml",
+     "store": "coles",
+     "product": "Coles Soy Sauce 250ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-soy-sauce-250ml",
+     "store": "aldi",
+     "product": "Soy Sauce 250ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "sweet-chilli-sauce-500ml",
+   "name": "Sweet Chilli Sauce 500ml",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-sweet-chilli-sauce-500ml",
+     "store": "woolworths",
+     "product": "Woolworths Sweet Chilli Sauce 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-sweet-chilli-sauce-500ml",
+     "store": "coles",
+     "product": "Coles Sweet Chilli Sauce 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-sweet-chilli-sauce-500ml",
+     "store": "aldi",
+     "product": "Sweet Chilli Sauce 500ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "olive-oil-1l",
+   "name": "Olive Oil 1L",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-olive-oil-1l",
+     "store": "woolworths",
+     "product": "Woolworths Olive Oil 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-olive-oil-1l",
+     "store": "coles",
+     "product": "Coles Olive Oil 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-olive-oil-1l",
+     "store": "aldi",
+     "product": "Olive Oil 1L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "vegetable-oil-1l",
+   "name": "Vegetable Oil 1L",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-vegetable-oil-1l",
+     "store": "woolworths",
+     "product": "Woolworths Vegetable Oil 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-vegetable-oil-1l",
+     "store": "coles",
+     "product": "Coles Vegetable Oil 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-vegetable-oil-1l",
+     "store": "aldi",
+     "product": "Vegetable Oil 1L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "spray-oil-300g",
+   "name": "Spray Oil 300g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-spray-oil-300g",
+     "store": "woolworths",
+     "product": "Woolworths Spray Oil 300g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-spray-oil-300g",
+     "store": "coles",
+     "product": "Coles Spray Oil 300g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-spray-oil-300g",
+     "store": "aldi",
+     "product": "Spray Oil 300g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "table-salt-1kg",
+   "name": "Table Salt 1kg",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-table-salt-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Table Salt 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-table-salt-1kg",
+     "store": "coles",
+     "product": "Coles Table Salt 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-table-salt-1kg",
+     "store": "aldi",
+     "product": "Table Salt 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "ground-black-pepper-50g",
+   "name": "Ground Black Pepper 50g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-ground-black-pepper-50g",
+     "store": "woolworths",
+     "product": "Woolworths Ground Black Pepper 50g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-ground-black-pepper-50g",
+     "store": "coles",
+     "product": "Coles Ground Black Pepper 50g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-ground-black-pepper-50g",
+     "store": "aldi",
+     "product": "Ground Black Pepper 50g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "chicken-stock-1l",
+   "name": "Chicken Stock 1L",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-chicken-stock-1l",
+     "store": "woolworths",
+     "product": "Woolworths Chicken Stock 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-chicken-stock-1l",
+     "store": "coles",
+     "product": "Coles Chicken Stock 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-chicken-stock-1l",
+     "store": "aldi",
+     "product": "Chicken Stock 1L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "beef-stock-1l",
+   "name": "Beef Stock 1L",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-beef-stock-1l",
+     "store": "woolworths",
+     "product": "Woolworths Beef Stock 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-beef-stock-1l",
+     "store": "coles",
+     "product": "Coles Beef Stock 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-beef-stock-1l",
+     "store": "aldi",
+     "product": "Beef Stock 1L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "peanut-butter-375g",
+   "name": "Peanut Butter 375g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-peanut-butter-375g",
+     "store": "woolworths",
+     "product": "Woolworths Peanut Butter 375g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-peanut-butter-375g",
+     "store": "coles",
+     "product": "Coles Peanut Butter 375g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-peanut-butter-375g",
+     "store": "aldi",
+     "product": "Peanut Butter 375g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "vegemite-380g",
+   "name": "Vegemite 380g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-vegemite-380g",
+     "store": "woolworths",
+     "product": "Vegemite 380g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-vegemite-380g",
+     "store": "coles",
+     "product": "Vegemite 380g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-vegemite-380g",
+     "store": "aldi",
+     "product": "Vegemite 380g (or Aldi equivalent)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "strawberry-jam-500g",
+   "name": "Strawberry Jam 500g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-strawberry-jam-500g",
+     "store": "woolworths",
+     "product": "Woolworths Strawberry Jam 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-strawberry-jam-500g",
+     "store": "coles",
+     "product": "Coles Strawberry Jam 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-strawberry-jam-500g",
+     "store": "aldi",
+     "product": "Strawberry Jam 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "honey-500g",
+   "name": "Honey 500g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-honey-500g",
+     "store": "woolworths",
+     "product": "Woolworths Honey 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-honey-500g",
+     "store": "coles",
+     "product": "Coles Honey 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-honey-500g",
+     "store": "aldi",
+     "product": "Honey 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "weet-bix-1-2kg",
+   "name": "Weet-Bix 1.2kg",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-weet-bix-1-2kg",
+     "store": "woolworths",
+     "product": "Sanitarium Weet-Bix 1.2kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-weet-bix-1-2kg",
+     "store": "coles",
+     "product": "Sanitarium Weet-Bix 1.2kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-weet-bix-1-2kg",
+     "store": "aldi",
+     "product": "Sanitarium Weet-Bix 1.2kg (or Aldi equivalent)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "corn-flakes-725g",
+   "name": "Corn Flakes 725g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-corn-flakes-725g",
+     "store": "woolworths",
+     "product": "Woolworths Corn Flakes 725g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-corn-flakes-725g",
+     "store": "coles",
+     "product": "Coles Corn Flakes 725g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-corn-flakes-725g",
+     "store": "aldi",
+     "product": "Corn Flakes 725g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "rolled-oats-1kg",
+   "name": "Rolled Oats 1kg",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-rolled-oats-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Rolled Oats 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-rolled-oats-1kg",
+     "store": "coles",
+     "product": "Coles Rolled Oats 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-rolled-oats-1kg",
+     "store": "aldi",
+     "product": "Rolled Oats 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tuna-in-springwater-95g",
+   "name": "Tuna in Springwater 95g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-tuna-in-springwater-95g",
+     "store": "woolworths",
+     "product": "Woolworths Tuna in Springwater 95g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tuna-in-springwater-95g",
+     "store": "coles",
+     "product": "Coles Tuna in Springwater 95g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tuna-in-springwater-95g",
+     "store": "aldi",
+     "product": "Tuna in Springwater 95g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "baked-beans-420g",
+   "name": "Baked Beans 420g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-baked-beans-420g",
+     "store": "woolworths",
+     "product": "Woolworths Baked Beans 420g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-baked-beans-420g",
+     "store": "coles",
+     "product": "Coles Baked Beans 420g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-baked-beans-420g",
+     "store": "aldi",
+     "product": "Corale Baked Beans in Tomato Sauce 420g",
+     "price": 1.09,
+     "was": null,
+     "unit": "$0.26 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-26"
+    }
+   ],
+   "history": {
+    "aldi-baked-beans-420g": [
+     {
+      "d": "2026-12-26",
+      "p": 1.09
+     }
+    ]
+   }
+  },
+  {
+   "id": "instant-coffee-200g",
+   "name": "Instant Coffee 200g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-instant-coffee-200g",
+     "store": "woolworths",
+     "product": "Woolworths Instant Coffee 200g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-instant-coffee-200g",
+     "store": "coles",
+     "product": "Coles Instant Coffee 200g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-instant-coffee-200g",
+     "store": "aldi",
+     "product": "Instant Coffee 200g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tea-bags-100-pack",
+   "name": "Tea Bags 100 pack",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-tea-bags-100-pack",
+     "store": "woolworths",
+     "product": "Woolworths Tea Bags 100 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tea-bags-100-pack",
+     "store": "coles",
+     "product": "Coles Tea Bags 100 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tea-bags-100-pack",
+     "store": "aldi",
+     "product": "Tea Bags 100 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "milo-460g",
+   "name": "Milo 460g",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-milo-460g",
+     "store": "woolworths",
+     "product": "Nestle Milo 460g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-milo-460g",
+     "store": "coles",
+     "product": "Nestle Milo 460g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-milo-460g",
+     "store": "aldi",
+     "product": "Nestle Milo 460g (or Aldi equivalent)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "two-minute-noodles-5-pack",
+   "name": "Two Minute Noodles 5 pack",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-two-minute-noodles-5-pack",
+     "store": "woolworths",
+     "product": "Woolworths Two Minute Noodles 5 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-two-minute-noodles-5-pack",
+     "store": "coles",
+     "product": "Coles Two Minute Noodles 5 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-two-minute-noodles-5-pack",
+     "store": "aldi",
+     "product": "Two Minute Noodles 5 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "taco-kit",
+   "name": "Taco Kit",
+   "category": "Pantry",
+   "options": [
+    {
+     "id": "woolworths-taco-kit",
+     "store": "woolworths",
+     "product": "Woolworths Taco Kit",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-taco-kit",
+     "store": "coles",
+     "product": "Coles Taco Kit",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-taco-kit",
+     "store": "aldi",
+     "product": "Taco Kit (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "potato-chips-original-175g",
+   "name": "Potato Chips Original 175g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-potato-chips-original-175g",
+     "store": "woolworths",
+     "product": "Woolworths Potato Chips Original 175g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-potato-chips-original-175g",
+     "store": "coles",
+     "product": "Coles Potato Chips Original 175g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-potato-chips-original-175g",
+     "store": "aldi",
+     "product": "Potato Chips Original 175g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "microwave-popcorn-butter-3-pack",
+   "name": "Microwave Popcorn Butter 3 pack",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-microwave-popcorn-butter-3-pack",
+     "store": "woolworths",
+     "product": "Woolworths Microwave Popcorn Butter 3 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-microwave-popcorn-butter-3-pack",
+     "store": "coles",
+     "product": "Coles Microwave Popcorn Butter 3 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-microwave-popcorn-butter-3-pack",
+     "store": "aldi",
+     "product": "Microwave Popcorn Butter 3 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "plain-popping-corn-500g",
+   "name": "Plain Popping Corn 500g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-plain-popping-corn-500g",
+     "store": "woolworths",
+     "product": "Woolworths Plain Popping Corn 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-plain-popping-corn-500g",
+     "store": "coles",
+     "product": "Coles Plain Popping Corn 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-plain-popping-corn-500g",
+     "store": "aldi",
+     "product": "Plain Popping Corn 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "milk-chocolate-block-180g",
+   "name": "Milk Chocolate Block 180g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-milk-chocolate-block-180g",
+     "store": "woolworths",
+     "product": "Woolworths Milk Chocolate Block 180g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-milk-chocolate-block-180g",
+     "store": "coles",
+     "product": "Coles Milk Chocolate Block 180g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-milk-chocolate-block-180g",
+     "store": "aldi",
+     "product": "Milk Chocolate Block 180g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "rice-crackers-100g",
+   "name": "Rice Crackers 100g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-rice-crackers-100g",
+     "store": "woolworths",
+     "product": "Woolworths Rice Crackers 100g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-rice-crackers-100g",
+     "store": "coles",
+     "product": "Coles Rice Crackers 100g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-rice-crackers-100g",
+     "store": "aldi",
+     "product": "Rice Crackers 100g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "water-crackers-125g",
+   "name": "Water Crackers 125g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-water-crackers-125g",
+     "store": "woolworths",
+     "product": "Woolworths Water Crackers 125g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-water-crackers-125g",
+     "store": "coles",
+     "product": "Coles Water Crackers 125g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-water-crackers-125g",
+     "store": "aldi",
+     "product": "Water Crackers 125g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "chocolate-chip-cookies-300g",
+   "name": "Chocolate Chip Cookies 300g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-chocolate-chip-cookies-300g",
+     "store": "woolworths",
+     "product": "Woolworths Chocolate Chip Cookies 300g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-chocolate-chip-cookies-300g",
+     "store": "coles",
+     "product": "Coles Chocolate Chip Cookies 300g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-chocolate-chip-cookies-300g",
+     "store": "aldi",
+     "product": "Chocolate Chip Cookies 300g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tim-tam-original-200g",
+   "name": "Tim Tam Original 200g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-tim-tam-original-200g",
+     "store": "woolworths",
+     "product": "Arnott's Tim Tam Original 200g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tim-tam-original-200g",
+     "store": "coles",
+     "product": "Arnott's Tim Tam Original 200g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tim-tam-original-200g",
+     "store": "aldi",
+     "product": "Arnott's Tim Tam Original 200g (or Aldi equivalent)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "muesli-bars-6-pack",
+   "name": "Muesli Bars 6 pack",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-muesli-bars-6-pack",
+     "store": "woolworths",
+     "product": "Woolworths Muesli Bars 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-muesli-bars-6-pack",
+     "store": "coles",
+     "product": "Coles Muesli Bars 6 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-muesli-bars-6-pack",
+     "store": "aldi",
+     "product": "Muesli Bars 6 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "mixed-nuts-500g",
+   "name": "Mixed Nuts 500g",
+   "category": "Snacks",
+   "options": [
+    {
+     "id": "woolworths-mixed-nuts-500g",
+     "store": "woolworths",
+     "product": "Woolworths Mixed Nuts 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-mixed-nuts-500g",
+     "store": "coles",
+     "product": "Coles Mixed Nuts 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-mixed-nuts-500g",
+     "store": "aldi",
+     "product": "Mixed Nuts 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "bananas-per-kg",
+   "name": "Bananas per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-bananas-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Bananas per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-bananas-per-kg",
+     "store": "coles",
+     "product": "Coles Bananas per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-bananas-per-kg",
+     "store": "aldi",
+     "product": "Bananas per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "apples-royal-gala-per-kg",
+   "name": "Apples Royal Gala per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-apples-royal-gala-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Apples Royal Gala per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-apples-royal-gala-per-kg",
+     "store": "coles",
+     "product": "Coles Apples Royal Gala per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-apples-royal-gala-per-kg",
+     "store": "aldi",
+     "product": "Apples Royal Gala per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "oranges-per-kg",
+   "name": "Oranges per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-oranges-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Oranges per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-oranges-per-kg",
+     "store": "coles",
+     "product": "Coles Oranges per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-oranges-per-kg",
+     "store": "aldi",
+     "product": "Oranges per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "strawberries-250g",
+   "name": "Strawberries 250g",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-strawberries-250g",
+     "store": "woolworths",
+     "product": "Woolworths Strawberries 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-strawberries-250g",
+     "store": "coles",
+     "product": "Coles Strawberries 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-strawberries-250g",
+     "store": "aldi",
+     "product": "Strawberries 250g",
+     "price": 2.49,
+     "was": null,
+     "unit": "$1.00 / 100g",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-26"
+    }
+   ],
+   "history": {
+    "aldi-strawberries-250g": [
+     {
+      "d": "2026-12-26",
+      "p": 2.49
+     }
+    ]
+   }
+  },
+  {
+   "id": "blueberries-125g",
+   "name": "Blueberries 125g",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-blueberries-125g",
+     "store": "woolworths",
+     "product": "Woolworths Blueberries 125g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-blueberries-125g",
+     "store": "coles",
+     "product": "Coles Blueberries 125g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-blueberries-125g",
+     "store": "aldi",
+     "product": "Blueberries 125g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "grapes-per-kg",
+   "name": "Grapes per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-grapes-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Grapes per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-grapes-per-kg",
+     "store": "coles",
+     "product": "Coles Grapes per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-grapes-per-kg",
+     "store": "aldi",
+     "product": "Grapes per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "lemons-each",
+   "name": "Lemons each",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-lemons-each",
+     "store": "woolworths",
+     "product": "Woolworths Lemons each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-lemons-each",
+     "store": "coles",
+     "product": "Coles Lemons each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-lemons-each",
+     "store": "aldi",
+     "product": "Lemons each (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "avocado-each",
+   "name": "Avocado each",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-avocado-each",
+     "store": "woolworths",
+     "product": "Woolworths Avocado each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-avocado-each",
+     "store": "coles",
+     "product": "Coles Avocado each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-avocado-each",
+     "store": "aldi",
+     "product": "Hass Avocado Each",
+     "price": 2.99,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "",
+     "checked": "2026-12-26"
+    }
+   ],
+   "history": {
+    "aldi-avocado-each": [
+     {
+      "d": "2026-12-26",
+      "p": 2.99
+     }
+    ]
+   }
+  },
+  {
+   "id": "potatoes-4kg-bag",
+   "name": "Potatoes 4kg bag",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-potatoes-4kg-bag",
+     "store": "woolworths",
+     "product": "Woolworths Potatoes 4kg bag",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-potatoes-4kg-bag",
+     "store": "coles",
+     "product": "Coles Potatoes 4kg bag",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-potatoes-4kg-bag",
+     "store": "aldi",
+     "product": "Potatoes 4kg bag (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "brown-onions-1kg-bag",
+   "name": "Brown Onions 1kg bag",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-brown-onions-1kg-bag",
+     "store": "woolworths",
+     "product": "Woolworths Brown Onions 1kg bag",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-brown-onions-1kg-bag",
+     "store": "coles",
+     "product": "Coles Brown Onions 1kg bag",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-brown-onions-1kg-bag",
+     "store": "aldi",
+     "product": "Brown Onions 1kg bag (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "carrots-1kg-bag",
+   "name": "Carrots 1kg bag",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-carrots-1kg-bag",
+     "store": "woolworths",
+     "product": "Woolworths Carrots 1kg bag",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-carrots-1kg-bag",
+     "store": "coles",
+     "product": "Coles Carrots 1kg bag",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-carrots-1kg-bag",
+     "store": "aldi",
+     "product": "Carrots 1kg bag (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tomatoes-per-kg",
+   "name": "Tomatoes per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-tomatoes-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Tomatoes per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tomatoes-per-kg",
+     "store": "coles",
+     "product": "Coles Tomatoes per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tomatoes-per-kg",
+     "store": "aldi",
+     "product": "Tomatoes per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cherry-tomatoes-250g",
+   "name": "Cherry Tomatoes 250g",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-cherry-tomatoes-250g",
+     "store": "woolworths",
+     "product": "Woolworths Cherry Tomatoes 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cherry-tomatoes-250g",
+     "store": "coles",
+     "product": "Coles Cherry Tomatoes 250g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cherry-tomatoes-250g",
+     "store": "aldi",
+     "product": "Cherry Tomatoes 250g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "iceberg-lettuce-each",
+   "name": "Iceberg Lettuce each",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-iceberg-lettuce-each",
+     "store": "woolworths",
+     "product": "Woolworths Iceberg Lettuce each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-iceberg-lettuce-each",
+     "store": "coles",
+     "product": "Coles Iceberg Lettuce each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-iceberg-lettuce-each",
+     "store": "aldi",
+     "product": "Iceberg Lettuce each (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "baby-spinach-120g",
+   "name": "Baby Spinach 120g",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-baby-spinach-120g",
+     "store": "woolworths",
+     "product": "Woolworths Baby Spinach 120g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-baby-spinach-120g",
+     "store": "coles",
+     "product": "Coles Baby Spinach 120g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-baby-spinach-120g",
+     "store": "aldi",
+     "product": "Baby Spinach 120g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "broccoli-per-kg",
+   "name": "Broccoli per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-broccoli-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Broccoli per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-broccoli-per-kg",
+     "store": "coles",
+     "product": "Coles Broccoli per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-broccoli-per-kg",
+     "store": "aldi",
+     "product": "Broccoli per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cucumber-each",
+   "name": "Cucumber each",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-cucumber-each",
+     "store": "woolworths",
+     "product": "Woolworths Cucumber each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cucumber-each",
+     "store": "coles",
+     "product": "Coles Cucumber each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cucumber-each",
+     "store": "aldi",
+     "product": "Cucumber each (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "red-capsicum-per-kg",
+   "name": "Red Capsicum per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-red-capsicum-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Red Capsicum per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-red-capsicum-per-kg",
+     "store": "coles",
+     "product": "Coles Red Capsicum per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-red-capsicum-per-kg",
+     "store": "aldi",
+     "product": "Red Capsicum per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "mushrooms-cups-per-kg",
+   "name": "Mushrooms Cups per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-mushrooms-cups-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Mushrooms Cups per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-mushrooms-cups-per-kg",
+     "store": "coles",
+     "product": "Coles Mushrooms Cups per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-mushrooms-cups-per-kg",
+     "store": "aldi",
+     "product": "Mushrooms Cups per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "garlic-3-pack",
+   "name": "Garlic 3 pack",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-garlic-3-pack",
+     "store": "woolworths",
+     "product": "Woolworths Garlic 3 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-garlic-3-pack",
+     "store": "coles",
+     "product": "Coles Garlic 3 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-garlic-3-pack",
+     "store": "aldi",
+     "product": "Garlic 3 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "sweet-potato-per-kg",
+   "name": "Sweet Potato per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-sweet-potato-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Sweet Potato per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-sweet-potato-per-kg",
+     "store": "coles",
+     "product": "Coles Sweet Potato per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-sweet-potato-per-kg",
+     "store": "aldi",
+     "product": "Sweet Potato per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "zucchini-per-kg",
+   "name": "Zucchini per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-zucchini-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Zucchini per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-zucchini-per-kg",
+     "store": "coles",
+     "product": "Coles Zucchini per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-zucchini-per-kg",
+     "store": "aldi",
+     "product": "Zucchini per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "pumpkin-butternut-per-kg",
+   "name": "Pumpkin Butternut per kg",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-pumpkin-butternut-per-kg",
+     "store": "woolworths",
+     "product": "Woolworths Pumpkin Butternut per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-pumpkin-butternut-per-kg",
+     "store": "coles",
+     "product": "Coles Pumpkin Butternut per kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-pumpkin-butternut-per-kg",
+     "store": "aldi",
+     "product": "Pumpkin Butternut per kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "corn-cob-each",
+   "name": "Corn Cob each",
+   "category": "Fruit & Veg",
+   "options": [
+    {
+     "id": "woolworths-corn-cob-each",
+     "store": "woolworths",
+     "product": "Woolworths Corn Cob each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-corn-cob-each",
+     "store": "coles",
+     "product": "Coles Corn Cob each",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-corn-cob-each",
+     "store": "aldi",
+     "product": "Corn Cob each (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-peas-1kg",
+   "name": "Frozen Peas 1kg",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-frozen-peas-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Peas 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-peas-1kg",
+     "store": "coles",
+     "product": "Coles Frozen Peas 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-peas-1kg",
+     "store": "aldi",
+     "product": "Frozen Peas 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-mixed-vegetables-1kg",
+   "name": "Frozen Mixed Vegetables 1kg",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-frozen-mixed-vegetables-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Mixed Vegetables 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-mixed-vegetables-1kg",
+     "store": "coles",
+     "product": "Coles Frozen Mixed Vegetables 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-mixed-vegetables-1kg",
+     "store": "aldi",
+     "product": "Frozen Mixed Vegetables 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-straight-cut-chips-1kg",
+   "name": "Frozen Straight Cut Chips 1kg",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-frozen-straight-cut-chips-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Straight Cut Chips 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-straight-cut-chips-1kg",
+     "store": "coles",
+     "product": "Coles Frozen Straight Cut Chips 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-straight-cut-chips-1kg",
+     "store": "aldi",
+     "product": "Frozen Straight Cut Chips 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-berries-500g",
+   "name": "Frozen Berries 500g",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-frozen-berries-500g",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Berries 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-berries-500g",
+     "store": "coles",
+     "product": "Coles Frozen Berries 500g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-berries-500g",
+     "store": "aldi",
+     "product": "Frozen Berries 500g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "vanilla-ice-cream-2l",
+   "name": "Vanilla Ice Cream 2L",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-vanilla-ice-cream-2l",
+     "store": "woolworths",
+     "product": "Woolworths Vanilla Ice Cream 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-vanilla-ice-cream-2l",
+     "store": "coles",
+     "product": "Coles Vanilla Ice Cream 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-vanilla-ice-cream-2l",
+     "store": "aldi",
+     "product": "Vanilla Ice Cream 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-pizza-2-pack",
+   "name": "Frozen Pizza 2 pack",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-frozen-pizza-2-pack",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Pizza 2 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-pizza-2-pack",
+     "store": "coles",
+     "product": "Coles Frozen Pizza 2 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-pizza-2-pack",
+     "store": "aldi",
+     "product": "Frozen Pizza 2 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "frozen-dumplings-1kg",
+   "name": "Frozen Dumplings 1kg",
+   "category": "Frozen",
+   "options": [
+    {
+     "id": "woolworths-frozen-dumplings-1kg",
+     "store": "woolworths",
+     "product": "Woolworths Frozen Dumplings 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-frozen-dumplings-1kg",
+     "store": "coles",
+     "product": "Coles Frozen Dumplings 1kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-frozen-dumplings-1kg",
+     "store": "aldi",
+     "product": "Frozen Dumplings 1kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "coca-cola-1-25l",
+   "name": "Coca-Cola 1.25L",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-coca-cola-1-25l",
+     "store": "woolworths",
+     "product": "Coca-Cola 1.25L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-coca-cola-1-25l",
+     "store": "coles",
+     "product": "Coca-Cola 1.25L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-coca-cola-1-25l",
+     "store": "aldi",
+     "product": "Coca-Cola 1.25L (or Aldi equivalent)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "coca-cola-24-x-375ml",
+   "name": "Coca-Cola 24 x 375ml",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-coca-cola-24-x-375ml",
+     "store": "woolworths",
+     "product": "Coca-Cola 24 x 375ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-coca-cola-24-x-375ml",
+     "store": "coles",
+     "product": "Coca-Cola 24 x 375ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-coca-cola-24-x-375ml",
+     "store": "aldi",
+     "product": "Coca-Cola 24 x 375ml (or Aldi equivalent)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "orange-juice-2l",
+   "name": "Orange Juice 2L",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-orange-juice-2l",
+     "store": "woolworths",
+     "product": "Woolworths Orange Juice 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-orange-juice-2l",
+     "store": "coles",
+     "product": "Coles Orange Juice 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-orange-juice-2l",
+     "store": "aldi",
+     "product": "Orange Juice 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "apple-juice-2l",
+   "name": "Apple Juice 2L",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-apple-juice-2l",
+     "store": "woolworths",
+     "product": "Woolworths Apple Juice 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-apple-juice-2l",
+     "store": "coles",
+     "product": "Coles Apple Juice 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-apple-juice-2l",
+     "store": "aldi",
+     "product": "Apple Juice 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "sparkling-water-1-25l",
+   "name": "Sparkling Water 1.25L",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-sparkling-water-1-25l",
+     "store": "woolworths",
+     "product": "Woolworths Sparkling Water 1.25L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-sparkling-water-1-25l",
+     "store": "coles",
+     "product": "Coles Sparkling Water 1.25L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-sparkling-water-1-25l",
+     "store": "aldi",
+     "product": "Sparkling Water 1.25L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "spring-water-24-x-600ml",
+   "name": "Spring Water 24 x 600ml",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-spring-water-24-x-600ml",
+     "store": "woolworths",
+     "product": "Woolworths Spring Water 24 x 600ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-spring-water-24-x-600ml",
+     "store": "coles",
+     "product": "Coles Spring Water 24 x 600ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-spring-water-24-x-600ml",
+     "store": "aldi",
+     "product": "Spring Water 24 x 600ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cordial-2l",
+   "name": "Cordial 2L",
+   "category": "Drinks",
+   "options": [
+    {
+     "id": "woolworths-cordial-2l",
+     "store": "woolworths",
+     "product": "Woolworths Cordial 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cordial-2l",
+     "store": "coles",
+     "product": "Coles Cordial 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cordial-2l",
+     "store": "aldi",
+     "product": "Cordial 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "toilet-paper-24-pack",
+   "name": "Toilet Paper 24 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-toilet-paper-24-pack",
+     "store": "woolworths",
+     "product": "Woolworths Toilet Paper 24 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-toilet-paper-24-pack",
+     "store": "coles",
+     "product": "Coles Toilet Paper 24 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-toilet-paper-24-pack",
+     "store": "aldi",
+     "product": "Toilet Paper 24 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "paper-towel-4-pack",
+   "name": "Paper Towel 4 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-paper-towel-4-pack",
+     "store": "woolworths",
+     "product": "Woolworths Paper Towel 4 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-paper-towel-4-pack",
+     "store": "coles",
+     "product": "Coles Paper Towel 4 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-paper-towel-4-pack",
+     "store": "aldi",
+     "product": "Paper Towel 4 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "tissues-200-pack",
+   "name": "Tissues 200 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-tissues-200-pack",
+     "store": "woolworths",
+     "product": "Woolworths Tissues 200 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-tissues-200-pack",
+     "store": "coles",
+     "product": "Coles Tissues 200 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-tissues-200-pack",
+     "store": "aldi",
+     "product": "Tissues 200 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "dishwashing-liquid-1l",
+   "name": "Dishwashing Liquid 1L",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-dishwashing-liquid-1l",
+     "store": "woolworths",
+     "product": "Woolworths Dishwashing Liquid 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-dishwashing-liquid-1l",
+     "store": "coles",
+     "product": "Coles Dishwashing Liquid 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-dishwashing-liquid-1l",
+     "store": "aldi",
+     "product": "Dishwashing Liquid 1L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "dishwasher-tablets-50-pack",
+   "name": "Dishwasher Tablets 50 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-dishwasher-tablets-50-pack",
+     "store": "woolworths",
+     "product": "Woolworths Dishwasher Tablets 50 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-dishwasher-tablets-50-pack",
+     "store": "coles",
+     "product": "Coles Dishwasher Tablets 50 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-dishwasher-tablets-50-pack",
+     "store": "aldi",
+     "product": "Dishwasher Tablets 50 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "laundry-liquid-2l",
+   "name": "Laundry Liquid 2L",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-laundry-liquid-2l",
+     "store": "woolworths",
+     "product": "Woolworths Laundry Liquid 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-laundry-liquid-2l",
+     "store": "coles",
+     "product": "Coles Laundry Liquid 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-laundry-liquid-2l",
+     "store": "aldi",
+     "product": "Laundry Liquid 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "laundry-powder-2kg",
+   "name": "Laundry Powder 2kg",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-laundry-powder-2kg",
+     "store": "woolworths",
+     "product": "Woolworths Laundry Powder 2kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-laundry-powder-2kg",
+     "store": "coles",
+     "product": "Coles Laundry Powder 2kg",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-laundry-powder-2kg",
+     "store": "aldi",
+     "product": "Laundry Powder 2kg (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "fabric-softener-2l",
+   "name": "Fabric Softener 2L",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-fabric-softener-2l",
+     "store": "woolworths",
+     "product": "Woolworths Fabric Softener 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-fabric-softener-2l",
+     "store": "coles",
+     "product": "Coles Fabric Softener 2L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-fabric-softener-2l",
+     "store": "aldi",
+     "product": "Fabric Softener 2L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "bin-liners-50-pack",
+   "name": "Bin Liners 50 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-bin-liners-50-pack",
+     "store": "woolworths",
+     "product": "Woolworths Bin Liners 50 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-bin-liners-50-pack",
+     "store": "coles",
+     "product": "Coles Bin Liners 50 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-bin-liners-50-pack",
+     "store": "aldi",
+     "product": "Bin Liners 50 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cling-wrap-60m",
+   "name": "Cling Wrap 60m",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-cling-wrap-60m",
+     "store": "woolworths",
+     "product": "Woolworths Cling Wrap 60m",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cling-wrap-60m",
+     "store": "coles",
+     "product": "Coles Cling Wrap 60m",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cling-wrap-60m",
+     "store": "aldi",
+     "product": "Cling Wrap 60m (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "aluminium-foil-30m",
+   "name": "Aluminium Foil 30m",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-aluminium-foil-30m",
+     "store": "woolworths",
+     "product": "Woolworths Aluminium Foil 30m",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-aluminium-foil-30m",
+     "store": "coles",
+     "product": "Coles Aluminium Foil 30m",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-aluminium-foil-30m",
+     "store": "aldi",
+     "product": "Aluminium Foil 30m (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "baking-paper-20m",
+   "name": "Baking Paper 20m",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-baking-paper-20m",
+     "store": "woolworths",
+     "product": "Woolworths Baking Paper 20m",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-baking-paper-20m",
+     "store": "coles",
+     "product": "Coles Baking Paper 20m",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-baking-paper-20m",
+     "store": "aldi",
+     "product": "Baking Paper 20m (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "sponges-10-pack",
+   "name": "Sponges 10 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-sponges-10-pack",
+     "store": "woolworths",
+     "product": "Woolworths Sponges 10 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-sponges-10-pack",
+     "store": "coles",
+     "product": "Coles Sponges 10 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-sponges-10-pack",
+     "store": "aldi",
+     "product": "Sponges 10 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "surface-spray-500ml",
+   "name": "Surface Spray 500ml",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-surface-spray-500ml",
+     "store": "woolworths",
+     "product": "Woolworths Surface Spray 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-surface-spray-500ml",
+     "store": "coles",
+     "product": "Coles Surface Spray 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-surface-spray-500ml",
+     "store": "aldi",
+     "product": "Surface Spray 500ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "toilet-cleaner-500ml",
+   "name": "Toilet Cleaner 500ml",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-toilet-cleaner-500ml",
+     "store": "woolworths",
+     "product": "Woolworths Toilet Cleaner 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-toilet-cleaner-500ml",
+     "store": "coles",
+     "product": "Coles Toilet Cleaner 500ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-toilet-cleaner-500ml",
+     "store": "aldi",
+     "product": "Toilet Cleaner 500ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "zip-lock-bags-large-20-pack",
+   "name": "Zip Lock Bags Large 20 pack",
+   "category": "Household",
+   "options": [
+    {
+     "id": "woolworths-zip-lock-bags-large-20-pack",
+     "store": "woolworths",
+     "product": "Woolworths Zip Lock Bags Large 20 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-zip-lock-bags-large-20-pack",
+     "store": "coles",
+     "product": "Coles Zip Lock Bags Large 20 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-zip-lock-bags-large-20-pack",
+     "store": "aldi",
+     "product": "Zip Lock Bags Large 20 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "toothpaste-110g",
+   "name": "Toothpaste 110g",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-toothpaste-110g",
+     "store": "woolworths",
+     "product": "Woolworths Toothpaste 110g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-toothpaste-110g",
+     "store": "coles",
+     "product": "Coles Toothpaste 110g",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-toothpaste-110g",
+     "store": "aldi",
+     "product": "Toothpaste 110g (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "toothbrushes-2-pack",
+   "name": "Toothbrushes 2 pack",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-toothbrushes-2-pack",
+     "store": "woolworths",
+     "product": "Woolworths Toothbrushes 2 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-toothbrushes-2-pack",
+     "store": "coles",
+     "product": "Coles Toothbrushes 2 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-toothbrushes-2-pack",
+     "store": "aldi",
+     "product": "Toothbrushes 2 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "shampoo-400ml",
+   "name": "Shampoo 400ml",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-shampoo-400ml",
+     "store": "woolworths",
+     "product": "Woolworths Shampoo 400ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-shampoo-400ml",
+     "store": "coles",
+     "product": "Coles Shampoo 400ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-shampoo-400ml",
+     "store": "aldi",
+     "product": "Shampoo 400ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "conditioner-400ml",
+   "name": "Conditioner 400ml",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-conditioner-400ml",
+     "store": "woolworths",
+     "product": "Woolworths Conditioner 400ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-conditioner-400ml",
+     "store": "coles",
+     "product": "Coles Conditioner 400ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-conditioner-400ml",
+     "store": "aldi",
+     "product": "Conditioner 400ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "body-wash-1l",
+   "name": "Body Wash 1L",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-body-wash-1l",
+     "store": "woolworths",
+     "product": "Woolworths Body Wash 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-body-wash-1l",
+     "store": "coles",
+     "product": "Coles Body Wash 1L",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-body-wash-1l",
+     "store": "aldi",
+     "product": "Body Wash 1L (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "deodorant-150ml",
+   "name": "Deodorant 150ml",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-deodorant-150ml",
+     "store": "woolworths",
+     "product": "Woolworths Deodorant 150ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-deodorant-150ml",
+     "store": "coles",
+     "product": "Coles Deodorant 150ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-deodorant-150ml",
+     "store": "aldi",
+     "product": "Deodorant 150ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "hand-wash-250ml",
+   "name": "Hand Wash 250ml",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-hand-wash-250ml",
+     "store": "woolworths",
+     "product": "Woolworths Hand Wash 250ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-hand-wash-250ml",
+     "store": "coles",
+     "product": "Coles Hand Wash 250ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-hand-wash-250ml",
+     "store": "aldi",
+     "product": "Hand Wash 250ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "razors-4-pack",
+   "name": "Razors 4 pack",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-razors-4-pack",
+     "store": "woolworths",
+     "product": "Woolworths Razors 4 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-razors-4-pack",
+     "store": "coles",
+     "product": "Coles Razors 4 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-razors-4-pack",
+     "store": "aldi",
+     "product": "Razors 4 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "sunscreen-spf50-400ml",
+   "name": "Sunscreen SPF50 400ml",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-sunscreen-spf50-400ml",
+     "store": "woolworths",
+     "product": "Woolworths Sunscreen SPF50 400ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-sunscreen-spf50-400ml",
+     "store": "coles",
+     "product": "Coles Sunscreen SPF50 400ml",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-sunscreen-spf50-400ml",
+     "store": "aldi",
+     "product": "Sunscreen SPF50 400ml (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  },
+  {
+   "id": "cotton-tips-400-pack",
+   "name": "Cotton Tips 400 pack",
+   "category": "Personal Care",
+   "options": [
+    {
+     "id": "woolworths-cotton-tips-400-pack",
+     "store": "woolworths",
+     "product": "Woolworths Cotton Tips 400 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "coles-cotton-tips-400-pack",
+     "store": "coles",
+     "product": "Coles Cotton Tips 400 pack",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    },
+    {
+     "id": "aldi-cotton-tips-400-pack",
+     "store": "aldi",
+     "product": "Cotton Tips 400 pack (Aldi brand)",
+     "price": null,
+     "was": null,
+     "unit": "",
+     "special": false,
+     "note": "Price coming in the next refresh",
+     "checked": null
+    }
+   ],
+   "history": {}
+  }
+ ],
+ "refresh": {
+  "batchSize": 35,
+  "lastRun": null
+ }
 }

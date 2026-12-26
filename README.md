@@ -12,6 +12,8 @@ A phone web app that compares Aldi, Coles and Woolworths prices, builds one shop
 | firestore.rules | Security rules for the shared Firebase database |
 | recipe-worker.js | The small Cloudflare service that imports recipes from websites (Step 5) |
 | REFRESH_PROMPT.md | The instructions the scheduled price refresh follows |
+| requests.json | Items you've asked to have priced (filled in automatically, don't edit) |
+| .github/workflows/sync-requests.yml | Daily GitHub job that copies your requests from Firebase into requests.json (Step 6) |
 
 ## How it works
 
@@ -68,9 +70,9 @@ Changes on one phone show on the other within a second or two.
 
 ## Step 4: Price refresh
 
-Prices live in `prices.json`. A scheduled task (set up by Claude) looks up current prices for each tracked item, updates `prices.json` in your GitHub repository and keeps a price history. See `REFRESH_PROMPT.md` for exactly what it does.
+Prices live in `prices.json`, which holds about 170 everyday items. A daily scheduled task (set up by Claude) prices a batch of about 35 items each day across Woolworths, Coles and Aldi, oldest first, so every item is rechecked roughly every five days. Items showing "Prices coming" are waiting for their first refresh. See `REFRESH_PROMPT.md` for exactly what it does.
 
-To track a new item automatically: add it in the app as your own item, then **Settings > Ask for new items to be price tracked > Copy**, and send that to Claude.
+**Something not listed?** Search for it in Compare and tap **Request prices**. It goes on your list straight away, and once a refresh has priced it, the app swaps in the real item automatically. Works the same on both phones; no GitHub account needed.
 
 ## Step 5: Recipe import from websites (optional, about 10 minutes, free)
 
@@ -94,10 +96,23 @@ Pasting recipe text works without this. This step lets you paste a recipe web ad
 - The free plan allows 100,000 requests a day. If that were ever reached it simply stops until the next day; nothing is charged on the free plan.
 - The APP_KEY is visible to anyone who looks at the app's page code, so it stops casual misuse rather than a determined person. The worker only returns recipe data, not whole web pages.
 
+## Step 6: Request sync (about 5 minutes)
+
+This lets requests from either phone reach the price refresh.
+
+1. In the repository go to **Settings > Secrets and variables > Actions > New repository secret** and add three secrets:
+   - `FIREBASE_API_KEY`: the `apiKey` value from your Firebase config
+   - `FIREBASE_PROJECT_ID`: `shop-compare-5584f`
+   - `HOUSEHOLD_CODE`: the household code you entered on your phones (exactly the same)
+2. Go to the **Actions** tab. If asked, click to enable workflows.
+3. Click **Sync requested items > Run workflow** to test it. A green tick means it worked.
+4. If it fails at "Save changes" with a permission error: **Settings > Actions > General > Workflow permissions**, choose **Read and write permissions**, and save. (In an organisation this may need changing in the organisation's settings first.)
+
+After that it runs by itself every morning.
+
 ## Things to know
 
 - Coles and Woolworths have no public price feed and block apps from reading their sites, so prices are not live to the minute. They are as at the last refresh, shown at the top of the app.
 - Coles and Woolworths prices are their online prices, which are generally the same across Brisbane stores but can differ in store.
-- Aldi publishes fewer prices online, so some Aldi prices may stay blank. Type them in when you see them and the app keeps them.
 - Your list, regulars, preferences, recipes, kitchen and typed-in prices are stored in your Firebase project, not on GitHub.
 - Firebase stores the whole household in one record with a 1MB limit. That fits a few hundred recipes; if you ever get close, recipes can be moved to their own records.

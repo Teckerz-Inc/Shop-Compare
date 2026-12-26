@@ -173,7 +173,14 @@
    SETTINGS (see README.md)
    ===================================================================== */
 // 1. Firebase web config. Leave as null for "this phone only" demo mode.
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC4EljWuj8eZl-Uz7WJ840Pp4Xy-pHF-HM",
+  authDomain: "shop-compare-5584f.firebaseapp.com",
+  projectId: "shop-compare-5584f",
+  storageBucket: "shop-compare-5584f.firebasestorage.app",
+  messagingSenderId: "753599827065",
+  appId: "1:753599827065:web:cf8c48f2a5630635dbd8a8"
+};
 // 2. Recipe import worker (Cloudflare). Leave as "" until it is set up.
 const RECIPE_IMPORT_URL = "";   // e.g. "https://shop-compare-recipes.yourname.workers.dev"
 const RECIPE_IMPORT_KEY = "";   // the APP_KEY you set on the worker
@@ -199,7 +206,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2000); }
 
 /* ---------- shared household state ---------- */
-const EMPTY = () => ({ list:{}, regulars:{}, prefs:{}, custom:{}, manual:{}, stores:{}, asked:{}, recipes:{}, matches:{}, kitchen:{} });
+const EMPTY = () => ({ list:{}, regulars:{}, prefs:{}, custom:{}, manual:{}, stores:{}, asked:{}, recipes:{}, matches:{}, kitchen:{}, requests:{} });
 let state = EMPTY();
 let catalogue = { items: [], updated: null, note: "" };
 let me = lsGet("sc_name", "");
@@ -313,9 +320,45 @@ async function setQty(id, q){ if (q < 1) return removeFromList(id); await backen
 const toggleDone = id => backend.update({ [`list.${id}.done`]: !state.list[id].done });
 const setManualPrice = (optId, price) => backend.update({ [`manual.${optId}`]: price == null ? undefined : { price, d: today(), by: me || "Someone" } });
 
+/* ---------- requests: when the refresh adds a requested item, swap the placeholder for the real one ---------- */
+let migrating = false;
+async function migrateRequests(){
+  if (migrating || !backend) return;
+  const reqs = Object.values(state.requests || {}); if (!reqs.length) return;
+  const ch = {};
+  for (const r of reqs){
+    const real = (catalogue.items || []).find(i => i.requestId === r.id);
+    if (!real) continue;
+    const old = r.customId;
+    if (old && state.list[old] && !state.list[real.id]) ch[`list.${real.id}`] = { ...state.list[old], opt: null };
+    if (old && state.regulars[old]) ch[`regulars.${real.id}`] = true;
+    if (old){
+      ch[`list.${old}`] = undefined; ch[`regulars.${old}`] = undefined; ch[`prefs.${old}`] = undefined; ch[`custom.${old}`] = undefined;
+      for (const k of Object.values(state.kitchen || {})) if (k.itemId === old) ch[`kitchen.${k.id}.itemId`] = real.id;
+      for (const [key, v] of Object.entries(state.matches || {})) if (v === old) ch[`matches.${key}`] = real.id;
+    }
+    ch[`requests.${r.id}`] = undefined;
+  }
+  if (!Object.keys(ch).length) return;
+  migrating = true;
+  try { await backend.update(ch); toast("New prices added for items you requested"); } finally { migrating = false; }
+}
+async function requestItem(name){
+  name = name.trim(); if (!name) return;
+  const nice = name.replace(/\b\w/g, c => c.toUpperCase());
+  if (Object.values(state.requests || {}).some(r => r.name.toLowerCase() === nice.toLowerCase())) { toast("Already requested"); return; }
+  const rid = "q-" + uid(), cid = "c-" + uid();
+  await backend.update({
+    [`custom.${cid}`]: { id: cid, name: nice, category: "Requested", requested: true, options: STORE_ORDER.map(s => ({ id: `${s}-${cid}`, store: s, product: nice, price: null, was: null, unit: "", special: false, note: "Price requested", checked: null })), history: {}, by: me || "Someone" },
+    [`requests.${rid}`]: { id: rid, name: nice, customId: cid, by: me || "Someone", at: Date.now() }
+  });
+  return cid;
+}
+
 /* ---------- render ---------- */
 const TITLES = { list: "Shopping list", browse: "Compare prices", recipes: "Recipes", kitchen: "Kitchen", settings: "Settings" };
 function render(){
+  migrateRequests();
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === currentTab));
   const n = Object.values(state.list).filter(x => !x.done).length;
   const lb = $('nav.tabs button[data-tab="list"]');
@@ -412,8 +455,9 @@ function renderBrowse(){
   $("#view").innerHTML = `
     <input id="q" type="search" placeholder="Search items, e.g. a2 milk" value="${esc(browseQuery)}" autocomplete="off">
     <div class="chips">${cats.map(c => `<button class="chip ${c === browseCat ? "on" : ""}" data-cat="${esc(c)}">${c === "Regulars" ? "⭐ " : c === "On special" ? "🏷️ " : ""}${esc(c)}${c === "On special" ? ` (${specials.length})` : ""}</button>`).join("")}</div>
-    <div>${shown.map(itemRow).join("") || `<div class="empty">${browseCat === "Regulars" ? "No regulars yet. Add an item and say yes when it asks." : "No matches."}</div>`}</div>
-    <button class="btn block" id="addCustom">+ Add an item that isn't listed</button>
+    <div>${shown.map(itemRow).join("") || `<div class="empty">${browseCat === "Regulars" ? "No regulars yet. Add an item and say yes when it asks." : `No matches for "${esc(browseQuery)}".`}</div>`}</div>
+    ${q ? `<div class="card" style="text-align:center"><div class="small" style="margin-bottom:8px">Can't find what you want?</div><button class="btn accent block" id="reqBtn" data-name="${esc(browseQuery.trim())}">Request prices for "${esc(browseQuery.trim())}"</button><div class="tiny muted" style="margin-top:6px">Added to the next daily refresh for Woolworths, Coles and Aldi. You can add it to your list straight away.</div></div>` : ""}
+    <button class="btn block" id="addCustom">+ Add an item with my own prices</button>
     <p class="tiny muted" style="margin-top:12px">${esc(catalogue.note || "")}</p>`;
   const qi = $("#q");
   qi.addEventListener("input", () => { browseQuery = qi.value; const pos = qi.selectionStart; renderBrowse(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
@@ -429,11 +473,11 @@ function itemRow(item){
   }).join("");
   const recLine = rec && rec.price != null
     ? `<div class="rec-line"><span class="tag ${isPref ? "pref" : "rec"}">${isPref ? "Your pick" : "Recommended"}</span>${optLabel(rec)} <span class="price">${money(rec.price)}</span>${compareMode(item) === "unit" ? `<span class="tiny muted">${esc(rec.unit)}</span>` : ""}</div>`
-    : `<div class="rec-line muted">No prices yet at the stores you're shopping at</div>`;
+    : `<div class="rec-line muted">${item.requested ? "Prices requested, coming in the next refresh" : item.options.some(o => o.price != null) ? "No prices at the stores you're shopping at" : "Prices coming in the next refresh"}</div>`;
   return `<div class="card">
     <div class="row" style="align-items:flex-start">
       <div class="grow" data-open="${esc(item.id)}" style="cursor:pointer">
-        <div style="font-weight:700">${esc(item.name)} ${state.regulars[item.id] ? '<span class="tag reg">Regular</span>' : ""} ${item.custom ? '<span class="tag manual">Your item</span>' : ""}</div>
+        <div style="font-weight:700">${esc(item.name)} ${state.regulars[item.id] ? '<span class="tag reg">Regular</span>' : ""} ${item.requested ? '<span class="tag special">Requested</span>' : item.custom ? '<span class="tag manual">Your item</span>' : ""}</div>
         ${recLine}
         <div class="chips3">${chips}</div>
       </div>
@@ -665,7 +709,6 @@ function renderKitchen(){
 
 /* ----- Settings ----- */
 function renderSettings(){
-  const custom = Object.values(state.custom);
   $("#view").innerHTML = `
     ${backend.mode === "local" ? `<div class="banner">Demo mode: everything is saved on this phone only. Follow README.md to connect Firebase so you both share one list.</div>` : ""}
     <div class="card">
@@ -677,9 +720,9 @@ function renderSettings(){
     <div class="card"><div style="font-weight:700">Prices</div>
       <p class="small muted">Last refreshed: ${fmtDate(catalogue.updated) || "unknown"} · ${esc(catalogue.area || "")}</p>
       <p class="tiny muted">${esc(catalogue.note || "")}</p><button class="btn sm" id="reloadPrices">Reload prices</button></div>
-    <div class="card"><div style="font-weight:700">Ask for new items to be price tracked</div>
-      <p class="small muted">Items you added yourself only have prices you type in. Copy this list and send it to Claude to add them to the scheduled price refresh.</p>
-      <button class="btn sm" id="copyTrack" ${custom.length ? "" : "disabled"}>Copy ${custom.length} item${custom.length === 1 ? "" : "s"}</button></div>
+    <div class="card"><div style="font-weight:700">Requested items</div>
+      ${Object.values(state.requests || {}).length ? Object.values(state.requests).sort((a, b) => a.at - b.at).map(r => `<div class="li"><div class="grow"><div>${esc(r.name)}</div><div class="tiny muted">Requested by ${esc(r.by)} · waiting for the next refresh</div></div><button class="btn sm ghost danger" data-unrequest="${esc(r.id)}">Cancel</button></div>`).join("")
+        : `<p class="small muted">Nothing requested. Search for an item in Compare and tap "Request prices" if it isn't there.</p>`}</div>
     <div class="card"><div style="font-weight:700">Recipe import</div><p class="small muted">${RECIPE_IMPORT_URL ? "Connected." : "Not set up yet. See README step 5. Pasting recipe text works without it."}</p></div>
     <button class="btn block" data-tab="list">Back</button>`;
 }
@@ -824,6 +867,8 @@ document.addEventListener("click", async e => {
   if (d.loc){ kitchenLoc = d.loc; renderKitchen(); return; }
   if (d.kstatus){ const k = state.kitchen[d.kstatus]; const next = { have: "low", low: "out", out: "have" }[k.status]; await backend.update({ [`kitchen.${d.kstatus}.status`]: next }); return; }
   if (d.kedit){ openKitchenEdit(d.kedit); return; }
+  if (d.unrequest){ const r = state.requests[d.unrequest]; if (!r || !confirm(`Cancel the request for ${r.name}?`)) return;
+    await backend.update({ [`requests.${r.id}`]: undefined, [`custom.${r.customId}`]: undefined, [`list.${r.customId}`]: undefined }); toast("Request cancelled"); return; }
   if (d.kmove){ document.querySelectorAll("[data-kmove]").forEach(b => b.classList.toggle("on", b === t)); $("#sheetBody").dataset.kloc = d.kmove; return; }
 
   switch (t.id){
@@ -927,9 +972,9 @@ document.addEventListener("click", async e => {
       lsSet("sc_household", v); location.reload(); return;
     }
     case "reloadPrices": await loadCatalogue(); render(); toast("Prices reloaded"); return;
-    case "copyTrack": {
-      const txt = "Please add these items to my Shop Compare price refresh:\n" + Object.values(state.custom).map(c => "- " + c.name).join("\n");
-      try { await navigator.clipboard.writeText(txt); toast("Copied"); } catch { prompt("Copy this:", txt); }
+    case "reqBtn": {
+      const cid = await requestItem(d.name);
+      if (cid){ browseQuery = ""; renderBrowse(); await addToList(cid); toast("Requested and added to your list"); }
       return;
     }
   }
