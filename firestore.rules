@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each household is one document, named by the household code.
+    // Only signed-in app users (anonymous sign-in) can read or write,
+    // and they must know the household code to reach the document.
+    match /households/{code} {
+      allow get, create, update: if request.auth != null && code.size() >= 6;
+      allow list, delete: if false;
+    }
+  }
+}

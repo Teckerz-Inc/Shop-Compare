@@ -1,0 +1,27 @@
+{
+  "name": "Shop Compare",
+  "short_name": "Shop Compare",
+  "description": "Compare Aldi, Coles and Woolworths prices and share a shopping list.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4e3",
+  "theme_color": "#fff4e3",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

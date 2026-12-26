@@ -1,0 +1,105 @@
+{
+  "updated": "2026-12-16",
+  "area": "Brisbane (Logan to CBD)",
+  "note": "Coles and Woolworths prices are their online prices as tracked by Grocerize on 16/12/2026. Aldi prices are not filled in yet; the first scheduled refresh will add them where Aldi publishes them. Prices can differ in store.",
+  "items": [
+    {
+      "id": "a2-milk-2l",
+      "name": "a2 Full Cream Milk 2L",
+      "category": "Dairy",
+      "options": [
+        { "id": "coles-a2-milk-2l", "store": "coles", "product": "a2 Milk Full Cream 2L", "price": 7.30, "was": null, "unit": "$3.65 / L", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "woolworths-a2-milk-2l", "store": "woolworths", "product": "a2 Milk Full Cream 2L", "price": 7.30, "was": null, "unit": "$3.65 / L", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "aldi-a2-milk-2l", "store": "aldi", "product": "a2 Milk Full Cream 2L", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-a2-milk-2l": [ { "d": "2026-12-16", "p": 7.30 } ],
+        "woolworths-a2-milk-2l": [ { "d": "2026-12-16", "p": 7.30 } ]
+      }
+    },
+    {
+      "id": "milk-full-cream-2l",
+      "name": "Full Cream Milk 2L (store brand)",
+      "category": "Dairy",
+      "options": [
+        { "id": "coles-milk-2l", "store": "coles", "product": "Coles Full Cream Milk 2L", "price": 3.40, "was": null, "unit": "$1.70 / L", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "woolworths-milk-2l", "store": "woolworths", "product": "Woolworths Full Cream Milk 2L", "price": 3.40, "was": null, "unit": "$1.70 / L", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "aldi-milk-2l", "store": "aldi", "product": "Farmdale Full Cream Milk 2L", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-milk-2l": [ { "d": "2026-12-16", "p": 3.40 } ],
+        "woolworths-milk-2l": [ { "d": "2026-12-16", "p": 3.40 } ]
+      }
+    },
+    {
+      "id": "lactose-free-milk-2l",
+      "name": "Lactose Free Full Cream Milk 2L (store brand)",
+      "category": "Dairy",
+      "options": [
+        { "id": "coles-lf-milk-2l", "store": "coles", "product": "Coles Lactose Free Full Cream Milk 2L", "price": 5.20, "was": null, "unit": "$2.60 / L", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "woolworths-lf-milk-2l", "store": "woolworths", "product": "Woolworths Lactose Free Full Cream Milk 2L", "price": 5.15, "was": null, "unit": "$2.58 / L", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "aldi-lf-milk-2l", "store": "aldi", "product": "Lactose Free Milk 2L", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-lf-milk-2l": [ { "d": "2026-12-16", "p": 5.20 } ],
+        "woolworths-lf-milk-2l": [ { "d": "2026-12-16", "p": 5.15 } ]
+      }
+    },
+    {
+      "id": "bega-tasty-500g",
+      "name": "Bega Tasty Cheese Block 500g",
+      "category": "Dairy",
+      "options": [
+        { "id": "coles-bega-tasty-500g", "store": "coles", "product": "Bega Tasty Block 500g", "price": 11.20, "was": null, "unit": "$22.40 / kg", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "woolworths-bega-tasty-500g", "store": "woolworths", "product": "Bega Tasty Block 500g", "price": 11.20, "was": null, "unit": "$22.40 / kg", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "aldi-tasty-500g", "store": "aldi", "product": "Tasty Cheese Block 500g (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-bega-tasty-500g": [ { "d": "2026-12-16", "p": 11.20 } ],
+        "woolworths-bega-tasty-500g": [ { "d": "2026-12-16", "p": 11.20 } ]
+      }
+    },
+    {
+      "id": "western-star-supersoft-500g",
+      "name": "Western Star Spreadable Supersoft 500g",
+      "category": "Dairy",
+      "options": [
+        { "id": "coles-ws-supersoft-500g", "store": "coles", "product": "Western Star Spreadable Supersoft 500g", "price": 8.50, "was": null, "unit": "$1.70 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "woolworths-ws-supersoft-500g", "store": "woolworths", "product": "Western Star Spreadable Supersoft 500g", "price": 8.50, "was": null, "unit": "$1.70 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "aldi-spreadable-500g", "store": "aldi", "product": "Spreadable Butter 500g (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-ws-supersoft-500g": [ { "d": "2026-12-16", "p": 8.50 } ],
+        "woolworths-ws-supersoft-500g": [ { "d": "2026-12-16", "p": 8.50 } ]
+      }
+    },
+    {
+      "id": "free-range-eggs-12",
+      "name": "Free Range Eggs 12 pack 700g",
+      "category": "Dairy",
+      "options": [
+        { "id": "coles-fr-eggs-12", "store": "coles", "product": "Coles Free Range Eggs 12 pack 700g", "price": 6.90, "was": null, "unit": "$0.99 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "woolworths-openrange-eggs-12", "store": "woolworths", "product": "Open Range Extra Large Free Range Eggs 12 pack 700g", "price": 7.60, "was": null, "unit": "$1.09 / 100g", "special": false, "note": "", "checked": "2026-12-16" },
+        { "id": "aldi-fr-eggs-12", "store": "aldi", "product": "Free Range Eggs 12 pack 700g (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-fr-eggs-12": [ { "d": "2026-12-16", "p": 6.90 } ],
+        "woolworths-openrange-eggs-12": [ { "d": "2026-12-16", "p": 7.60 } ]
+      }
+    },
+    {
+      "id": "chicken-breast-rspca",
+      "name": "RSPCA Chicken Breast Fillets",
+      "category": "Meat",
+      "options": [
+        { "id": "coles-chicken-breast-large", "store": "coles", "product": "Coles RSPCA Chicken Breast Fillets Large Pack approx. 1.4kg", "price": 15.40, "was": null, "unit": "$11.00 / kg", "special": false, "note": "Variable weight, priced per kg", "checked": "2026-12-16" },
+        { "id": "woolworths-chicken-breast-650g", "store": "woolworths", "product": "Woolworths RSPCA Chicken Breast Fillets 650g", "price": 9.40, "was": null, "unit": "$14.46 / kg", "special": true, "note": "2 for $16.00 ($8.00 each)", "checked": "2026-12-16" },
+        { "id": "aldi-chicken-breast", "store": "aldi", "product": "RSPCA Chicken Breast Fillets (Aldi brand)", "price": null, "was": null, "unit": "", "special": false, "note": "Not checked yet", "checked": null }
+      ],
+      "history": {
+        "coles-chicken-breast-large": [ { "d": "2026-12-16", "p": 15.40 } ],
+        "woolworths-chicken-breast-650g": [ { "d": "2026-12-16", "p": 9.40 } ]
+      }
+    }
+  ]
+}

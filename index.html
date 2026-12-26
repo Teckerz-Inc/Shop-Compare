@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4e3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shop Compare">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Shop Compare</title>
+<style>
+  :root{
+    --bg:#fbf4e6; --card:#fffaf2; --ink:#3b2b1f; --muted:#8a7766; --line:#efe2cc;
+    --melon:#e8436a; --orange:#f5891f; --kiwi:#79b737; --blueberry:#5b4bc4; --banana:#ffd23f; --berry-ink:#7a1838;
+    --leaf:#e8436a; --leaf-dark:#3f7a17; --citrus:#ffd23f;
+    --band:linear-gradient(90deg,#e8436a 0 20%,#f5891f 20% 40%,#ffd23f 40% 60%,#79b737 60% 80%,#5b4bc4 80% 100%);
+    --berry:#e0485f; --good:#2f7a3e; --warn:#c2620a; --low:#e59a12; --out:#d64545;
+    --coles:#d9252b; --woolworths:#1b7f3b; --aldi:#24479b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:5;background-color:#fff4e3;
+    background-image:radial-gradient(circle at 12px 12px,rgba(232,67,106,.16) 3px,transparent 3.5px),radial-gradient(circle at 34px 30px,rgba(245,137,31,.16) 2.5px,transparent 3px),radial-gradient(circle at 56px 14px,rgba(121,183,55,.18) 3px,transparent 3.5px),radial-gradient(circle at 78px 34px,rgba(91,75,196,.14) 2.5px,transparent 3px);
+    background-size:90px 46px;padding:calc(env(safe-area-inset-top) + 14px) 16px 16px;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--band)}
+  header .fruit{position:absolute;right:58px;top:calc(env(safe-area-inset-top) + 8px);height:44px;pointer-events:none}
+  header .top{display:flex;align-items:center;gap:10px;position:relative}
+  header h1{margin:0;font-size:24px;letter-spacing:-.01em;color:var(--berry-ink);font-weight:800}
+  header .sub{color:#8a5a3c;font-size:12.5px;margin-top:2px;position:relative}
+  header .gear{margin-left:auto;border:2px solid #ffd9c2;background:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--berry-ink)}
+  header .gear svg{width:22px;height:22px}
+  .storebar{display:flex;gap:6px;margin-top:10px;position:relative;flex-wrap:wrap;align-items:center}
+  .storebar .lbl{font-size:12px;color:#8a5a3c;font-weight:600;margin-right:2px}
+  .stog{border:2px solid #f3dcc2;background:#fff;color:var(--ink);border-radius:20px;padding:4px 10px 4px 8px;font:inherit;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .stog.off{background:#f6eadb;color:#a88a72;text-decoration:line-through;border-color:#efe0cc}
+  .stog.off .store-dot{opacity:.35}
+  main{padding:14px 16px calc(100px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+  /* ---------- bottom nav ---------- */
+  nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;gap:4px;background:#fffaf2;padding:12px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(122,24,56,.08)}
+  nav.tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--band)}
+  nav.tabs button{--c:var(--melon);--on:#fff;flex:1;border:0;background:none;color:#8a7766;padding:6px 0 5px;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border-radius:14px;position:relative}
+  nav.tabs button svg{width:24px;height:24px;color:var(--c)}
+  nav.tabs button[data-tab=browse]{--c:var(--orange);--on:#3d1c00}
+  nav.tabs button[data-tab=recipes]{--c:var(--kiwi);--on:#1f3a06}
+  nav.tabs button[data-tab=kitchen]{--c:var(--blueberry);--on:#fff}
+  nav.tabs button.on{background:var(--c);color:var(--on);font-weight:700}
+  nav.tabs button.on svg{color:var(--on)}
+  .badge-n{position:absolute;top:1px;right:calc(50% - 22px);background:var(--blueberry);border:2px solid #fffaf2;color:#fff;border-radius:9px;font-size:10.5px;padding:0 5px;font-weight:700}
+  /* ---------- common ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 0 rgba(59,43,31,.04)}
+  .row{display:flex;align-items:center;gap:10px}
+  .grow{flex:1;min-width:0}
+  .muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+  .price{font-variant-numeric:tabular-nums;font-weight:700}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
+  .btn.primary{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
+  .btn.accent{background:var(--banana);border-color:#f2c12a;color:#3a2a05;font-weight:700}
+  .btn.danger{color:var(--out)}
+  .btn.block{width:100%} .btn.sm{padding:6px 10px;font-size:14px} .btn.ghost{background:none;border-color:transparent}
+  .btn:disabled{opacity:.5}
+  input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+  textarea{min-height:120px;resize:vertical}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  .store-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+  .s-coles{background:var(--coles)} .s-woolworths{background:var(--woolworths)} .s-aldi{background:var(--aldi)}
+  .store-name{font-weight:600}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em;vertical-align:1px}
+  .tag.special{background:#ffe8b3;color:#8a4b00}
+  .tag.half{background:#ffd27a;color:#7c2d12}
+  .tag.rec{background:#ffd9a6;color:#8a3d00}
+  .tag.pref{background:#ffe0e6;color:#a3253b}
+  .tag.reg{background:#fff1c2;color:#7a5600}
+  .tag.manual{background:var(--line);color:var(--muted)}
+  .tag.have{background:#dff0d6;color:var(--leaf-dark)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+  .section-head{display:flex;align-items:center;gap:8px;margin:16px 0 8px}
+  .section-head .ttl{font-weight:800;font-size:17px}
+  .section-head .sub{margin-left:auto;font-weight:700}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+  .li:first-child{border-top:0}
+  .li.done .nm{text-decoration:line-through;color:var(--muted)}
+  .chk{width:28px;height:28px;border-radius:50%;border:2px solid #d9c7a8;background:#fff;flex:none;cursor:pointer;display:grid;place-items:center;color:#fff;font-weight:800}
+  .li.done .chk{background:var(--kiwi);border-color:var(--kiwi)}
+  .qty{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+  .qty button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+  .qty span{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+  .totals{background:linear-gradient(120deg,var(--melon),var(--orange));color:#fff;border-radius:var(--radius);padding:12px 14px;margin-top:14px;display:flex;align-items:center;gap:10px}
+  .totals .big{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .hint{font-size:12px;color:var(--warn)}
+  .hint.ok{color:var(--good)}
+  .empty{text-align:center;color:var(--muted);padding:34px 10px}
+  .empty .art{font-size:44px;margin:0 0 6px}
+  .rec-line{display:flex;align-items:center;gap:6px;margin-top:6px;background:#fff0e0;border-radius:10px;padding:5px 8px;font-size:13px}
+  .chips3{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+  .sheet-bg{position:fixed;inset:0;background:rgba(59,43,31,.45);z-index:20;display:none}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:22px 22px 0 0;max-height:90vh;overflow:auto;padding:8px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease;max-width:640px;margin:0 auto}
+  .sheet:not(.open){visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+  .sheet.open{transform:none}
+  .sheet .grab{width:40px;height:5px;border-radius:3px;background:#dccbb0;margin:4px auto 10px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:8px;background:var(--card);cursor:pointer}
+  .opt.sel{border-color:var(--melon);background:#fff5f7}
+  .opt.na{opacity:.75}
+  .opt .pr{text-align:right}
+  .opt-group{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 2px 6px}
+  .spark{display:block;margin-top:6px}
+  .chips{display:flex;gap:6px;overflow:auto;padding:8px 0}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:14px;white-space:nowrap;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  .seg{display:flex;background:#fde3d4;border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+  .seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(59,43,31,.15)}
+  .status{border:0;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-width:62px}
+  .status.have{background:#dff0d6;color:var(--leaf-dark)}
+  .status.low{background:#ffe8b3;color:#8a4b00}
+  .status.out{background:#ffd9d9;color:#a12424}
+  .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#3b2b1f;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+  .banner{background:#fff1c2;color:#6b4a00;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+  .switch{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin:10px 0;cursor:pointer}
+  .switch input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--leaf)}
+  .ing{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);align-items:flex-start}
+  .ing:first-child{border-top:0}
+  .ing .q{font-weight:700;min-width:70px;font-variant-numeric:tabular-nums}
+  .steps{padding-left:22px;margin:6px 0}
+  .steps li{margin-bottom:10px}
+  .recipe-card{display:flex;gap:12px;align-items:center;cursor:pointer}
+  .recipe-card .ic{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffe36b,#ffb0c0 60%,#c9e89a);display:grid;place-items:center;font-size:24px;flex:none}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <svg class="fruit" viewBox="0 0 200 74" aria-hidden="true">
+    <!-- watermelon slice -->
+    <g transform="translate(2,14)"><path d="M2 8a32 32 0 0 0 64 0z" fill="#4caf50"/><path d="M6 8a28 28 0 0 0 56 0z" fill="#f3fbe9"/><path d="M9 8a25 25 0 0 0 50 0z" fill="#ff5a7a"/><g fill="#3b2b1f"><ellipse cx="22" cy="16" rx="1.6" ry="2.4"/><ellipse cx="34" cy="22" rx="1.6" ry="2.4"/><ellipse cx="46" cy="16" rx="1.6" ry="2.4"/><ellipse cx="28" cy="26" rx="1.4" ry="2"/><ellipse cx="40" cy="27" rx="1.4" ry="2"/></g></g>
+    <!-- kiwi slice -->
+    <g transform="translate(66,26)"><circle cx="20" cy="20" r="19" fill="#8a6a3c"/><circle cx="20" cy="20" r="16.5" fill="#86c440"/><circle cx="20" cy="20" r="6" fill="#f4f7d8"/><g fill="#2b2210"><circle cx="20" cy="9.5" r="1.3"/><circle cx="27.4" cy="12.6" r="1.3"/><circle cx="30.5" cy="20" r="1.3"/><circle cx="27.4" cy="27.4" r="1.3"/><circle cx="20" cy="30.5" r="1.3"/><circle cx="12.6" cy="27.4" r="1.3"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="12.6" cy="12.6" r="1.3"/></g></g>
+    <!-- strawberry -->
+    <g transform="translate(104,4)"><path d="M18 14c10 0 17 5 17 14 0 12-11 22-17 26C12 50 1 40 1 28 1 19 8 14 18 14z" fill="#ff3d57"/><g fill="#ffe9a8"><circle cx="10" cy="26" r="1.4"/><circle cx="18" cy="24" r="1.4"/><circle cx="26" cy="27" r="1.4"/><circle cx="13" cy="34" r="1.4"/><circle cx="22" cy="34" r="1.4"/><circle cx="17" cy="42" r="1.4"/></g><path d="M18 16l-8-6 6 1 2-7 2 7 6-1z" fill="#3aa14a"/></g>
+    <!-- orange slice -->
+    <g transform="translate(138,24)"><circle cx="20" cy="20" r="19" fill="#ff8c1a"/><circle cx="20" cy="20" r="15.5" fill="#ffc46b"/><g stroke="#ff8c1a" stroke-width="2"><line x1="20" y1="5" x2="20" y2="35"/><line x1="5" y1="20" x2="35" y2="20"/><line x1="9.4" y1="9.4" x2="30.6" y2="30.6"/><line x1="30.6" y1="9.4" x2="9.4" y2="30.6"/></g><circle cx="20" cy="20" r="2.5" fill="#fff3dc"/></g>
+    <!-- blueberries -->
+    <g transform="translate(172,6)"><circle cx="9" cy="10" r="8" fill="#4b3fb0"/><circle cx="20" cy="22" r="8" fill="#5b4bc4"/><circle cx="7" cy="27" r="7" fill="#3f3496"/><g fill="#c9c2ff"><circle cx="6.5" cy="7.5" r="2"/><circle cx="17.5" cy="19.5" r="2"/><circle cx="4.5" cy="24.5" r="1.8"/></g></g>
+  </svg>
+  <div class="top">
+    <h1 id="title">Shopping list</h1>
+    <button class="gear" data-tab="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="sub" id="subtitle"></div>
+  <div class="storebar" id="storebar"></div>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="list" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>List</button>
+  <button data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Compare</button>
+  <button data-tab="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5z"/><path d="M4 19.5A2 2 0 0 0 6 22h14v-3"/><path d="M9 7h7M9 11h5"/></svg>Recipes</button>
+  <button data-tab="kitchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/></svg>Kitchen</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* =====================================================================
+   SETTINGS (see README.md)
+   ===================================================================== */
+// 1. Firebase web config. Leave as null for "this phone only" demo mode.
+const FIREBASE_CONFIG = null;
+// 2. Recipe import worker (Cloudflare). Leave as "" until it is set up.
+const RECIPE_IMPORT_URL = "";   // e.g. "https://shop-compare-recipes.yourname.workers.dev"
+const RECIPE_IMPORT_KEY = "";   // the APP_KEY you set on the worker
+
+const STORES = {
+  woolworths: { name: "Woolworths", cls: "s-woolworths" },
+  coles:      { name: "Coles",      cls: "s-coles" },
+  aldi:       { name: "Aldi",       cls: "s-aldi" }
+};
+const STORE_ORDER = ["woolworths", "coles", "aldi"];
+const LOCS = { pantry: "Pantry", fridge: "Fridge", freezer: "Freezer" };
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const money = n => (n == null || isNaN(n)) ? "–" : "$" + Number(n).toFixed(2);
+const today = () => new Date().toISOString().slice(0, 10);
+const fmtDate = d => { if (!d) return ""; const [y,m,dd] = d.split("-"); return `${dd}/${m}/${y}`; };
+const uid = () => Math.random().toString(36).slice(2, 10);
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60);
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2000); }
+
+/* ---------- shared household state ---------- */
+const EMPTY = () => ({ list:{}, regulars:{}, prefs:{}, custom:{}, manual:{}, stores:{}, asked:{}, recipes:{}, matches:{}, kitchen:{} });
+let state = EMPTY();
+let catalogue = { items: [], updated: null, note: "" };
+let me = lsGet("sc_name", "");
+let household = lsGet("sc_household", "");
+let backend = null;
+let currentTab = "list";
+
+function localBackend(){
+  const key = "sc_state_" + (household || "local");
+  state = Object.assign(EMPTY(), lsGet(key, {}));
+  window.addEventListener("storage", e => { if (e.key === key) { state = Object.assign(EMPTY(), lsGet(key, {})); render(); } });
+  const setPath = (path, value) => {
+    const parts = path.split("."); let o = state;
+    for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]] ??= {};
+    if (value === undefined) delete o[parts.at(-1)]; else o[parts.at(-1)] = value;
+  };
+  return { mode: "local", async update(changes){ for (const [p, v] of Object.entries(changes)) setPath(p, v); lsSet(key, state); render(); } };
+}
+
+async function firebaseBackend(){
+  const v = "10.12.2";
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-app.js`);
+  const { getAuth, signInAnonymously } = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-auth.js`);
+  const { getFirestore, doc, onSnapshot, setDoc, updateDoc, deleteField, enableIndexedDbPersistence } =
+    await import(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore.js`);
+  const app = initializeApp(FIREBASE_CONFIG);
+  await signInAnonymously(getAuth(app));
+  const db = getFirestore(app);
+  try { await enableIndexedDbPersistence(db); } catch {}
+  const ref = doc(db, "households", household);
+  await setDoc(ref, { created: today() }, { merge: true });
+  onSnapshot(ref, snap => { state = Object.assign(EMPTY(), snap.data() || {}); render(); });
+  return {
+    mode: "firebase",
+    async update(changes){
+      const payload = {};
+      for (const [p, val] of Object.entries(changes)) payload[p] = (val === undefined) ? deleteField() : val;
+      await updateDoc(ref, payload);
+    }
+  };
+}
+
+/* ---------- catalogue and pricing ---------- */
+async function loadCatalogue(){
+  try { const r = await fetch("prices.json?v=" + Date.now(), { cache: "no-store" }); catalogue = await r.json(); lsSet("sc_catalogue", catalogue); }
+  catch { catalogue = lsGet("sc_catalogue", catalogue); }
+}
+const storeOn = s => state.stores?.[s] !== false;
+const enabledStores = () => STORE_ORDER.filter(storeOn);
+function allItems(){
+  const custom = Object.values(state.custom || {}).map(c => ({ ...c, custom: true }));
+  return [...(catalogue.items || []), ...custom].map(applyManual);
+}
+function applyManual(item){
+  const options = (item.options || []).map(o => {
+    const m = state.manual?.[o.id];
+    if (m && m.price != null) return { ...o, price: m.price, manualBy: m.by, checked: m.d, manual: true, note: o.note === "Not checked yet" ? "" : o.note };
+    return o;
+  });
+  return { ...item, options };
+}
+const itemById = id => allItems().find(i => i.id === id);
+function priced(item){ return (item.options || []).filter(o => o.price != null && storeOn(o.store)); }
+function parseUnit(o){
+  const m = /\$?\s*([0-9]+(?:\.[0-9]+)?)\s*\/\s*([0-9]*\s*[a-z]+)/i.exec(o?.unit || "");
+  return m ? { v: Number(m[1]), per: m[2].replace(/\s+/g, "").toLowerCase() } : null;
+}
+function compareMode(item){
+  const p = priced(item); if (p.length < 2) return "price";
+  const u = p.map(parseUnit);
+  return u.every(x => x && x.per === u[0].per) &&
+    p.some((o, i) => Math.abs(o.price / (u[i].v || 1) - p[0].price / (u[0].v || 1)) > 0.01) ? "unit" : "price";
+}
+function cmpVal(item, o){ return compareMode(item) === "unit" ? parseUnit(o).v : o.price; }
+function cheapest(item){ const p = priced(item).sort((a, b) => STORE_ORDER.indexOf(a.store) - STORE_ORDER.indexOf(b.store)); return p.length ? p.reduce((a, b) => (cmpVal(item, b) < cmpVal(item, a) - 0.0001 ? b : a)) : null; }
+const isCheapest = (item, o) => { const c = cheapest(item); return !!c && o.price != null && storeOn(o.store) && Math.abs(cmpVal(item, o) - cmpVal(item, c)) < 0.001; };
+function prefOption(item){ const o = item.options.find(x => x.id === state.prefs?.[item.id]); return o && storeOn(o.store) ? o : null; }
+function recommended(item){ return prefOption(item) || cheapest(item) || item.options.find(o => storeOn(o.store)) || null; }
+function effectiveOpt(item, entry){
+  const chosen = item.options.find(o => o.id === entry?.opt);
+  if (chosen && storeOn(chosen.store)) return { opt: chosen, moved: false };
+  return { opt: recommended(item), moved: !!chosen, from: chosen?.store };
+}
+function isHalf(o){ return o.was && o.price && o.price <= o.was / 2 + 0.001; }
+function kitchenFor(itemId, name){
+  const ks = Object.values(state.kitchen || {});
+  const byId = itemId && ks.find(k => k.itemId === itemId);
+  if (byId) return byId;
+  const n = name || (itemId && itemById(itemId)?.name);
+  if (!n) return null;
+  const want = ingName(n);
+  if (!want) return null;
+  return ks.find(k => { const h = ingName(k.name); return h && (h === want || (" " + want + " ").includes(" " + h + " ") || (" " + h + " ").includes(" " + want + " ")); }) || null;
+}
+function defaultLoc(item){
+  const c = (item?.category || "").toLowerCase();
+  if (/frozen|freezer/.test(c)) return "freezer";
+  if (/dairy|meat|fruit|veg|deli|seafood|produce/.test(c)) return "fridge";
+  return "pantry";
+}
+
+/* ---------- actions ---------- */
+async function addToList(itemId, optId, qty){
+  const item = itemById(itemId); if (!item) return;
+  const existing = state.list[itemId];
+  const opt = optId || existing?.opt || recommended(item)?.id || null;
+  await backend.update({ [`list.${itemId}`]: { opt, qty: qty ?? (existing ? existing.qty : 1), done: false, by: me || "Someone", at: Date.now() } });
+}
+const removeFromList = id => backend.update({ [`list.${id}`]: undefined });
+async function setQty(id, q){ if (q < 1) return removeFromList(id); await backend.update({ [`list.${id}.qty`]: q }); }
+const toggleDone = id => backend.update({ [`list.${id}.done`]: !state.list[id].done });
+const setManualPrice = (optId, price) => backend.update({ [`manual.${optId}`]: price == null ? undefined : { price, d: today(), by: me || "Someone" } });
+
+/* ---------- render ---------- */
+const TITLES = { list: "Shopping list", browse: "Compare prices", recipes: "Recipes", kitchen: "Kitchen", settings: "Settings" };
+function render(){
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === currentTab));
+  const n = Object.values(state.list).filter(x => !x.done).length;
+  const lb = $('nav.tabs button[data-tab="list"]');
+  lb.querySelector(".badge-n")?.remove();
+  if (n) lb.insertAdjacentHTML("beforeend", `<span class="badge-n">${n}</span>`);
+  $("#title").textContent = TITLES[currentTab];
+  const sub = backend?.mode === "firebase" ? `Shared list · ${esc(household)}` : "This phone only (demo mode)";
+  $("#subtitle").innerHTML = `${sub}${catalogue.updated ? " · prices " + fmtDate(catalogue.updated) : ""}`;
+  const showStores = currentTab === "list" || currentTab === "browse";
+  $("#storebar").innerHTML = showStores ? `<span class="lbl">Shopping at:</span>` + STORE_ORDER.map(s =>
+    `<button class="stog ${storeOn(s) ? "" : "off"}" data-store="${s}"><span class="store-dot ${STORES[s].cls}"></span>${STORES[s].name}</button>`).join("") : "";
+  ({ list: renderList, browse: renderBrowse, recipes: renderRecipes, kitchen: renderKitchen, settings: renderSettings })[currentTab]();
+}
+function optLabel(o){ return `<span class="store-dot ${STORES[o.store]?.cls || ""}"></span> <span class="store-name">${esc(STORES[o.store]?.name || o.store)}</span>`; }
+
+/* ----- List ----- */
+function renderList(){
+  const regs = Object.keys(state.regulars).filter(id => itemById(id));
+  const regsOff = regs.filter(id => !state.list[id]);
+  const regBtn = regsOff.length ? `<button class="btn accent block" id="openRegulars">⭐ Add regulars (${regsOff.length} not on the list)</button>` : "";
+  const entries = Object.entries(state.list).map(([id, e]) => {
+    const item = itemById(id); if (!item) return null;
+    return { id, e, item, ...effectiveOpt(item, e) };
+  }).filter(Boolean);
+
+  if (!entries.length){
+    $("#view").innerHTML = `<div class="empty"><p class="art">🍓🥑🍋</p><p>Your list is empty.</p>
+      <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px">${regs.length ? `<button class="btn accent" id="openRegulars">⭐ Add regulars</button>` : ""}<button class="btn primary" data-go="browse">Compare items</button><button class="btn" data-go="recipes">From a recipe</button></div></div>`;
+    return;
+  }
+  const groups = {};
+  for (const x of entries){ (groups[x.opt && x.opt.price != null ? x.opt.store : "none"] ??= []).push(x); }
+  let total = 0, saving = 0, html = regBtn;
+  for (const s of [...STORE_ORDER, "none"]){
+    const g = groups[s]; if (!g) continue;
+    g.sort((a, b) => (a.e.done - b.e.done) || a.item.name.localeCompare(b.item.name));
+    let sub = 0;
+    const rows = g.map(({ id, e, item, opt, moved, from }) => {
+      const line = opt?.price != null ? opt.price * e.qty : null;
+      if (line != null) sub += line;
+      const ch = cheapest(item);
+      let hint = "";
+      if (moved) hint = `<div class="hint">Moved here because ${esc(STORES[from]?.name)} is turned off</div>`;
+      else if (ch && opt && opt.price != null && !isCheapest(item, opt)){
+        if (compareMode(item) === "unit") hint = `<div class="hint">Better value at ${esc(STORES[ch.store].name)} (${esc(ch.unit)} vs ${esc(opt.unit)})</div>`;
+        else { const diff = (opt.price - ch.price) * e.qty; saving += diff; hint = `<div class="hint">${money(diff)} cheaper at ${esc(STORES[ch.store].name)}</div>`; }
+      }
+      const k = kitchenFor(id);
+      if (!e.done && k && k.status === "have") hint += `<div class="hint ok">You have this in the ${LOCS[k.loc].toLowerCase()}</div>`;
+      const tags = [
+        state.regulars[id] ? `<span class="tag reg">Regular</span>` : "",
+        state.prefs[id] === opt?.id ? `<span class="tag pref">Preferred</span>` : "",
+        opt?.special ? `<span class="tag special">Special</span>` : "",
+        opt && isHalf(opt) ? `<span class="tag half">Half price</span>` : ""
+      ].filter(Boolean).join(" ");
+      return `<div class="li ${e.done ? "done" : ""}">
+        <button class="chk" data-done="${esc(id)}" aria-label="Tick off">${e.done ? "✓" : ""}</button>
+        <div class="grow" data-open="${esc(id)}" style="cursor:pointer">
+          <div class="nm">${esc(item.name)}</div>
+          <div class="tiny muted">${opt && opt.price != null ? esc(opt.product) : "Tap to enter a price"}</div>
+          ${tags ? `<div style="margin-top:3px">${tags}</div>` : ""}${hint}
+        </div>
+        <div style="text-align:right">
+          <div class="price">${line != null ? money(line) : '<span class="muted small">No price</span>'}</div>
+          <div class="qty"><button data-qty="${esc(id)}" data-d="-1">−</button><span>${e.qty}</span><button data-qty="${esc(id)}" data-d="1">+</button></div>
+        </div>
+      </div>`;
+    }).join("");
+    total += sub;
+    const nm = s === "none" ? "No price yet (any store)" : STORES[s].name;
+    html += `<div class="section-head"><span class="store-dot ${STORES[s]?.cls || ""}"></span><span class="ttl">${nm}</span><span class="muted small">${g.length} item${g.length > 1 ? "s" : ""}</span><span class="sub price">${s === "none" ? "–" : money(sub)}</span></div><div class="card">${rows}</div>`;
+  }
+  const doneCount = entries.filter(x => x.e.done).length;
+  html += `<div class="totals"><div class="grow"><div class="small">Estimated total</div>${saving > 0.004 ? `<div class="tiny">Could save ${money(saving)} by switching</div>` : ""}</div><div class="big">${money(total)}</div></div>
+    <button class="btn primary block" id="putAway" style="margin-top:12px" ${doneCount ? "" : "disabled"}>Done shopping: put ${doneCount} ticked item${doneCount === 1 ? "" : "s"} away</button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="tiny muted">Ticked items go into your Kitchen as "Have".</span><button class="btn sm ghost danger" id="clearAll">Clear list</button></div>`;
+  $("#view").innerHTML = html;
+}
+
+/* ----- Compare ----- */
+let browseQuery = "", browseCat = "All";
+function renderBrowse(){
+  const items = allItems();
+  const cats = ["All", "Regulars", ...new Set(items.map(i => i.category || "Other"))];
+  const specials = items.filter(i => priced(i).some(o => o.special || isHalf(o)));
+  if (specials.length) cats.push("On special");
+  const q = browseQuery.trim().toLowerCase();
+  let shown = items;
+  if (browseCat === "Regulars") shown = items.filter(i => state.regulars[i.id]);
+  else if (browseCat === "On special") shown = specials;
+  else if (browseCat !== "All") shown = items.filter(i => (i.category || "Other") === browseCat);
+  if (q) shown = shown.filter(i => i.name.toLowerCase().includes(q) || i.options.some(o => (o.product || "").toLowerCase().includes(q)));
+  shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
+  $("#view").innerHTML = `
+    <input id="q" type="search" placeholder="Search items, e.g. a2 milk" value="${esc(browseQuery)}" autocomplete="off">
+    <div class="chips">${cats.map(c => `<button class="chip ${c === browseCat ? "on" : ""}" data-cat="${esc(c)}">${c === "Regulars" ? "⭐ " : c === "On special" ? "🏷️ " : ""}${esc(c)}${c === "On special" ? ` (${specials.length})` : ""}</button>`).join("")}</div>
+    <div>${shown.map(itemRow).join("") || `<div class="empty">${browseCat === "Regulars" ? "No regulars yet. Add an item and say yes when it asks." : "No matches."}</div>`}</div>
+    <button class="btn block" id="addCustom">+ Add an item that isn't listed</button>
+    <p class="tiny muted" style="margin-top:12px">${esc(catalogue.note || "")}</p>`;
+  const qi = $("#q");
+  qi.addEventListener("input", () => { browseQuery = qi.value; const pos = qi.selectionStart; renderBrowse(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
+}
+function itemRow(item){
+  const rec = recommended(item);
+  const isPref = rec && state.prefs[item.id] === rec.id;
+  const onList = state.list[item.id];
+  const chips = enabledStores().map(s => {
+    const o = item.options.filter(x => x.store === s && x.price != null).sort((a, b) => a.price - b.price)[0];
+    return o ? `<span class="tiny">${optLabel(o)} <span class="price">${money(o.price)}</span>${o.special ? " 🏷️" : ""}</span>`
+             : `<span class="tiny muted">${optLabel({ store: s })} –</span>`;
+  }).join("");
+  const recLine = rec && rec.price != null
+    ? `<div class="rec-line"><span class="tag ${isPref ? "pref" : "rec"}">${isPref ? "Your pick" : "Recommended"}</span>${optLabel(rec)} <span class="price">${money(rec.price)}</span>${compareMode(item) === "unit" ? `<span class="tiny muted">${esc(rec.unit)}</span>` : ""}</div>`
+    : `<div class="rec-line muted">No prices yet at the stores you're shopping at</div>`;
+  return `<div class="card">
+    <div class="row" style="align-items:flex-start">
+      <div class="grow" data-open="${esc(item.id)}" style="cursor:pointer">
+        <div style="font-weight:700">${esc(item.name)} ${state.regulars[item.id] ? '<span class="tag reg">Regular</span>' : ""} ${item.custom ? '<span class="tag manual">Your item</span>' : ""}</div>
+        ${recLine}
+        <div class="chips3">${chips}</div>
+      </div>
+      <button class="btn sm ${onList ? "" : "primary"}" data-add="${esc(item.id)}">${onList ? "✓ Added" : "Add"}</button>
+    </div>
+  </div>`;
+}
+
+/* ----- Recipes ----- */
+function renderRecipes(){
+  const rs = Object.values(state.recipes || {}).sort((a, b) => a.name.localeCompare(b.name));
+  const ICON_RULES = [[/spag|pasta|bolog|lasagn|carbon|penne|mac/i,"🍝"],[/salad/i,"🥗"],[/soup|stew|casserole/i,"🍲"],[/taco|burrito|nacho|mexican|fajita/i,"🌮"],[/curry|butter chicken|korma|dahl|dal\b/i,"🍛"],[/noodle|ramen|pho|stir.?fry|laksa/i,"🍜"],[/pie|quiche|tart/i,"🥧"],[/cake|muffin|cookie|brownie|slice/i,"🧁"],[/pancake|egg|breakfast|omelette/i,"🍳"],[/burger/i,"🍔"],[/pizza/i,"🍕"],[/fish|salmon|prawn|seafood/i,"🐟"],[/chicken/i,"🍗"],[/beef|steak|lamb|pork|roast/i,"🥩"],[/rice|risotto|fried rice/i,"🍚"]];
+  const iconFor = n => (ICON_RULES.find(([re]) => re.test(n)) || [0, "🍽️"])[1];
+  $("#view").innerHTML = `<button class="btn accent block" id="newRecipe">+ Add a recipe</button><div style="height:10px"></div>` +
+    (rs.length ? rs.map((r, i) => `<div class="card recipe-card" data-recipe="${esc(r.id)}">
+        <div class="ic">${iconFor(r.name)}</div>
+        <div class="grow"><div style="font-weight:700">${esc(r.name)}</div><div class="tiny muted">Serves ${esc(r.serves || "?")} · ${r.ingredients.length} ingredients${r.source ? " · from " + esc(hostOf(r.source)) : ""}</div></div>
+        <span class="muted">›</span></div>`).join("")
+      : `<div class="empty"><p class="art">🍝🥗🍲</p><p>No recipes yet. Import one from a website, paste one in, or type your own.</p></div>`);
+}
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+/* quantity parsing and scaling */
+const UNI = { "½":.5, "⅓":1/3, "⅔":2/3, "¼":.25, "¾":.75, "⅛":.125, "⅕":.2 };
+function parseQty(text){
+  const t = text.trim().replace(/([0-9])([½⅓⅔¼¾⅛⅕])/g, "$1 $2");
+  const m = /^((?:\d+\s+)?\d+\/\d+|\d+(?:\.\d+)?(?:\s+[½⅓⅔¼¾⅛⅕])?|[½⅓⅔¼¾⅛⅕])(?:\s*(?:-|–|to)\s*((?:\d+\s+)?\d+\/\d+|\d+(?:\.\d+)?|[½⅓⅔¼¾⅛⅕]))?/.exec(t);
+  if (!m) return null;
+  const val = s => s.trim().split(/\s+/).reduce((a, p) => a + (UNI[p] ?? (p.includes("/") ? Number(p.split("/")[0]) / Number(p.split("/")[1]) : Number(p))), 0);
+  return { a: val(m[1]), b: m[2] ? val(m[2]) : null, rest: t.slice(m[0].length) };
+}
+function fmtQty(n){
+  const w = Math.floor(n + 1e-9), f = n - w;
+  const fr = [[0,""],[.125,"⅛"],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,""]];
+  const best = fr.reduce((a, b) => Math.abs(b[0] - f) < Math.abs(a[0] - f) ? b : a);
+  if (Math.abs(best[0] - f) < .04){ const ww = best[0] === 1 ? w + 1 : w; return (ww ? ww : "") + (best[1] && best[0] !== 1 ? best[1] : "") || "0"; }
+  return String(Math.round(n * 100) / 100);
+}
+function scaleLine(text, factor){
+  if (factor === 1) return text;
+  const q = parseQty(text); if (!q) return text;
+  return fmtQty(q.a * factor) + (q.b != null ? "–" + fmtQty(q.b * factor) : "") + q.rest;
+}
+/* ingredient name for matching: drop amounts, units and prep words */
+const UNITS = /\b(cups?|c|tbsp|tablespoons?|tsp|teaspoons?|g|grams?|kg|kilograms?|ml|millilitres?|milliliters?|l|litres?|liters?|oz|ounces?|lb|lbs|pounds?|cans?|tins?|packets?|pkts?|pinch|handful|bunch|cloves?|slices?|pieces?|pcs?|sprigs?|stalks?|large|small|medium|x)\b\.?/gi;
+function ingName(text){
+  let t = text.toLowerCase().replace(/\(.*?\)/g, " ");
+  const q = parseQty(t); if (q) t = q.rest;
+  t = t.replace(UNITS, " ").replace(/^\s*of\s+/, " ").split(",")[0]
+       .replace(/\b(finely|roughly|chopped|diced|sliced|minced|grated|fresh|freshly|ground|to taste|optional|peeled|crushed|thinly|halved|drained|rinsed|softened|melted|room temperature)\b/g, " ")
+       .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  return t;
+}
+function suggestMatch(name){
+  if (!name) return null;
+  const words = name.split(" ").filter(w => w.length > 2);
+  let best = null, score = 0;
+  for (const it of allItems()){
+    const n = it.name.toLowerCase();
+    const s = words.filter(w => n.includes(w)).length / (words.length || 1);
+    if (s > score){ score = s; best = it; }
+  }
+  return score >= .5 ? best : null;
+}
+function matchFor(ing){
+  if (ing.itemId) return ing.itemId;
+  const key = slug(ingName(ing.text));
+  const m = state.matches?.[key];
+  if (m) return m;
+  return null;
+}
+
+let recipeServes = {};
+function openRecipe(id){
+  const r = state.recipes[id]; if (!r) return;
+  const base = Number(r.serves) || 0;
+  const serves = recipeServes[id] ?? base;
+  const factor = base ? serves / base : 1;
+  const ingHtml = r.ingredients.map((ing, i) => {
+    const m = matchFor(ing);
+    const item = m && m !== "__skip" ? itemById(m) : null;
+    const sugg = !m ? suggestMatch(ingName(ing.text)) : null;
+    const k = m === "__skip" ? null : kitchenFor(item?.id, ingName(ing.text));
+    let status;
+    if (m === "__skip") status = `<span class="tiny muted">Not bought (e.g. water)</span>`;
+    else if (item || k) status = `${item ? `<span class="tiny">🛒 ${esc(item.name)}</span>` : ""}${k ? ` <span class="tag ${k.status === "have" ? "have" : k.status === "low" ? "special" : "manual"}">${k.status === "have" ? "Have" : k.status === "low" ? "Low" : "Out"} · ${LOCS[k.loc]}</span>` : ""}`;
+    else if (sugg) status = `<span class="tiny muted">Suggested: ${esc(sugg.name)}</span>`;
+    else status = `<span class="tiny muted">Will be added as a new item</span>`;
+    return `<div class="ing"><div class="grow"><div>${esc(scaleLine(ing.text, factor))}</div><div>${status}</div></div>
+      <button class="btn sm ghost" data-link="${i}">${item || m === "__skip" ? "Change" : "Link"}</button></div>`;
+  }).join("");
+  openSheet(`
+    <div style="font-weight:800;font-size:20px">${esc(r.name)}</div>
+    ${r.source ? `<div class="tiny muted">From ${esc(hostOf(r.source))}</div>` : ""}
+    <div class="row" style="margin:12px 0"><span class="grow small">Serves</span>
+      <div class="qty"><button data-serves="${esc(id)}" data-d="-1">−</button><span style="min-width:28px">${serves || "?"}</span><button data-serves="${esc(id)}" data-d="1">+</button></div></div>
+    <button class="btn primary block" id="recipeToList" data-id="${esc(id)}">Add ingredients to shopping list</button>
+    <h2>Ingredients</h2><div class="card">${ingHtml || '<span class="muted small">No ingredients</span>'}</div>
+    <h2>Method</h2><div class="card"><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("") || '<span class="muted small">No method saved</span>'}</ol></div>
+    ${r.notes ? `<h2>Notes</h2><div class="card small">${esc(r.notes)}</div>` : ""}
+    <div class="row" style="gap:8px"><button class="btn grow" id="editRecipe" data-id="${esc(id)}">Edit</button><button class="btn danger" id="deleteRecipe" data-id="${esc(id)}">Delete</button></div>`);
+  $("#sheetBody").dataset.recipe = id;
+}
+function openLinkPicker(rid, idx){
+  const r = state.recipes[rid]; const ing = r.ingredients[idx];
+  const name = ingName(ing.text); const sugg = suggestMatch(name);
+  const items = allItems().sort((a, b) => a.name.localeCompare(b.name));
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">Link "${esc(ing.text)}"</div>
+    <p class="small muted">Pick the shop item to buy for this ingredient. It's remembered for every recipe that uses "${esc(name)}".</p>
+    <select id="linkSel">
+      <option value="">Add as a new item: "${esc(cleanName(name))}"</option>
+      <option value="__skip">Don't buy this (water, salt, etc.)</option>
+      ${items.map(it => `<option value="${esc(it.id)}" ${(matchFor(ing) || sugg?.id) === it.id ? "selected" : ""}>${esc(it.name)}</option>`).join("")}
+    </select>
+    <div style="height:12px"></div>
+    <button class="btn primary block" id="saveLink" data-rid="${esc(rid)}" data-idx="${idx}">Save</button>
+    <button class="btn ghost block" data-recipe="${esc(rid)}">Back to recipe</button>`);
+}
+const cleanName = n => n.replace(/\b\w/g, c => c.toUpperCase());
+
+async function recipeToList(rid){
+  const r = state.recipes[rid]; const added = [], skipped = [], newItems = {};
+  const changes = {};
+  for (const ing of r.ingredients){
+    let m = matchFor(ing);
+    const name = ingName(ing.text);
+    if (!m){ const s = suggestMatch(name); if (s) m = s.id; }
+    if (m === "__skip") continue;
+    const kn = kitchenFor(m && m !== "__skip" ? m : null, name);
+    if (kn && kn.status === "have"){ skipped.push({ id: m || null, label: ing.text, loc: kn.loc, name }); continue; }
+    if (!m){
+      const existing = Object.values(state.custom).find(c => c.name.toLowerCase() === cleanName(name).toLowerCase());
+      if (existing) m = existing.id;
+      else {
+        const id = "c-" + uid();
+        const options = STORE_ORDER.map(s => ({ id: `${s}-${id}`, store: s, product: cleanName(name), price: null, was: null, unit: "", special: false, note: "", checked: null }));
+        changes[`custom.${id}`] = { id, name: cleanName(name), category: "From recipes", options, history: {}, by: me || "Someone" };
+        changes[`matches.${slug(name)}`] = id;
+        newItems[id] = true; m = id;
+      }
+    }
+    if (!state.list[m] && !added.some(a => a.id === m)) added.push({ id: m, label: ing.text });
+  }
+  if (Object.keys(changes).length) await backend.update(changes);
+  for (const a of added) await addToList(a.id);
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">Added ${added.length} item${added.length === 1 ? "" : "s"} for ${esc(r.name)}</div>
+    ${skipped.length ? `<p class="small muted">Skipped ${skipped.length} you already have:</p>
+      <div class="card">${skipped.map(s => `<div class="li"><div class="grow small">${esc(s.label)} <span class="tag have">${LOCS[s.loc]}</span></div><button class="btn sm" data-addanyway="${esc(s.id || "")}" data-addname="${esc(cleanName(s.name || ""))}">Add anyway</button></div>`).join("")}</div>` : ""}
+    ${Object.keys(newItems).length ? `<p class="tiny muted">${Object.keys(newItems).length} ingredient${Object.keys(newItems).length === 1 ? " wasn't" : "s weren't"} matched to a tracked item, so ${Object.keys(newItems).length === 1 ? "it was" : "they were"} added as new items without prices.</p>` : ""}
+    <button class="btn primary block" data-go="list">View shopping list</button>`);
+}
+
+function openRecipeAdd(prefillUrl){
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">Add a recipe</div>
+    <div class="seg" id="addSeg"><button data-addmode="link" class="on">From a link</button><button data-addmode="paste">Paste text</button><button data-addmode="type">Type it in</button></div>
+    <div id="addPane"></div>`);
+  showAddMode("link", prefillUrl);
+}
+function showAddMode(mode, prefillUrl){
+  document.querySelectorAll("#addSeg button").forEach(b => b.classList.toggle("on", b.dataset.addmode === mode));
+  const pane = $("#addPane");
+  if (mode === "link"){
+    pane.innerHTML = `<label class="f">Recipe web address</label><input id="recUrl" type="url" placeholder="https://..." value="${esc(prefillUrl || "")}">
+      <p class="tiny muted">Saves just the ingredients, amounts and method. ${RECIPE_IMPORT_URL ? "" : "<b>Recipe import isn't set up yet</b> (see README step 5). Until then, use Paste text."}</p>
+      <button class="btn primary block" id="doImport" ${RECIPE_IMPORT_URL ? "" : "disabled"}>Import recipe</button>`;
+  } else if (mode === "paste"){
+    pane.innerHTML = `<label class="f">Paste the recipe (ingredients and method)</label><textarea id="recPaste" style="min-height:200px" placeholder="Spaghetti Bolognese&#10;Ingredients&#10;500g beef mince&#10;1 onion, diced&#10;...&#10;Method&#10;1. Brown the mince...&#10;..."></textarea>
+      <button class="btn primary block" id="doParse">Sort into ingredients and method</button>`;
+  } else {
+    openRecipeEdit({ name: "", serves: 4, ingredients: [], steps: [], source: "", notes: "" });
+  }
+}
+function openRecipeEdit(r){
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">${r.id ? "Edit recipe" : "Check and save"}</div>
+    <label class="f">Name</label><input id="eName" value="${esc(r.name)}">
+    <label class="f">Serves</label><input id="eServes" inputmode="numeric" value="${esc(r.serves || "")}">
+    <label class="f">Ingredients (one per line)</label><textarea id="eIngs" style="min-height:170px">${esc(r.ingredients.map(i => i.text).join("\n"))}</textarea>
+    <label class="f">Method (one step per line)</label><textarea id="eSteps" style="min-height:170px">${esc(r.steps.join("\n"))}</textarea>
+    <label class="f">Notes (optional)</label><input id="eNotes" value="${esc(r.notes || "")}">
+    <input id="eSource" type="hidden" value="${esc(r.source || "")}">
+    <div style="height:12px"></div>
+    <button class="btn primary block" id="saveRecipe" data-id="${esc(r.id || "")}">Save recipe</button>`);
+}
+/* split pasted text into name, ingredients and method */
+function parsePasted(text){
+  const lines = text.split(/\r?\n/).map(l => l.replace(/^[\s•\-\*▢☐]+/, "").trim()).filter(Boolean);
+  const ingH = lines.findIndex(l => /^ingredients?\s*:?$/i.test(l));
+  const metH = lines.findIndex(l => /^(method|instructions|directions|steps|preparation|how to make( it)?)\s*:?$/i.test(l));
+  let name = "", ings = [], steps = [], serves = "";
+  const servesLine = lines.find(l => /^(serves|servings|makes|yield)\b/i.test(l));
+  if (servesLine) serves = (servesLine.match(/\d+/) || [""])[0];
+  const clean = arr => arr.filter(l => !/^(serves|servings|makes|yield|prep|cook|total)\b/i.test(l));
+  if (ingH >= 0 && metH > ingH){
+    name = ingH > 0 ? lines[0] : "";
+    ings = clean(lines.slice(ingH + 1, metH)); steps = lines.slice(metH + 1);
+  } else {
+    const looksIng = l => (parseQty(l) && l.length < 90) || /^(salt|pepper|oil|water)\b/i.test(l);
+    if (lines[0] && !looksIng(lines[0]) && lines[0].length < 70) name = lines.shift();
+    for (const l of clean(lines)){ if (!steps.length && looksIng(l)) ings.push(l); else steps.push(l); }
+    ings = ings.filter(l => !/^ingredients?\s*:?$/i.test(l));
+    steps = steps.filter(l => !/^(method|instructions|directions|ingredients?)\s*:?$/i.test(l));
+  }
+  steps = steps.map(s => s.replace(/^(step\s*)?\d+[\.\):]\s*/i, "")).filter(Boolean);
+  return { name, serves: serves || 4, ingredients: ings.map(t => ({ text: t })), steps, source: "", notes: "" };
+}
+
+/* ----- Kitchen ----- */
+let kitchenLoc = "pantry";
+function renderKitchen(){
+  const all = Object.values(state.kitchen || {});
+  const counts = Object.fromEntries(Object.keys(LOCS).map(l => [l, all.filter(k => k.loc === l).length]));
+  const items = all.filter(k => k.loc === kitchenLoc).sort((a, b) => ({ out: 0, low: 1, have: 2 }[a.status] - { out: 0, low: 1, have: 2 }[b.status]) || a.name.localeCompare(b.name));
+  const need = all.filter(k => k.status !== "have" && !(k.itemId && state.list[k.itemId]));
+  const emoji = { pantry: "🥫", fridge: "🧀", freezer: "🧊" };
+  $("#view").innerHTML = `
+    <div class="seg">${Object.entries(LOCS).map(([k, v]) => `<button data-loc="${k}" class="${k === kitchenLoc ? "on" : ""}">${emoji[k]} ${v} (${counts[k]})</button>`).join("")}</div>
+    <div class="row" style="gap:8px;margin-bottom:10px"><input id="kName" placeholder="Add to ${LOCS[kitchenLoc].toLowerCase()}, e.g. Rice"><button class="btn primary" id="kAdd">Add</button></div>
+    ${need.length ? `<button class="btn accent block" id="kNeed" style="margin-bottom:10px">Add ${need.length} low or out item${need.length === 1 ? "" : "s"} to the list</button>` : ""}
+    ${items.length ? `<div class="card">${items.map(k => `<div class="li">
+        <div class="grow" data-kedit="${esc(k.id)}" style="cursor:pointer"><div>${esc(k.name)}</div>${k.itemId && state.list[k.itemId] ? `<div class="tiny muted">On the shopping list</div>` : ""}</div>
+        <button class="status ${k.status}" data-kstatus="${esc(k.id)}">${{ have: "Have", low: "Low", out: "Out" }[k.status]}</button></div>`).join("")}</div>
+      <p class="tiny muted">Tap Have / Low / Out to change it. Tap a name to move or delete it.</p>`
+    : `<div class="empty"><p class="art">${emoji[kitchenLoc]}</p><p>Nothing in the ${LOCS[kitchenLoc].toLowerCase()} yet. Add things above, or tick items off your list and tap "Done shopping".</p></div>`}`;
+}
+
+/* ----- Settings ----- */
+function renderSettings(){
+  const custom = Object.values(state.custom);
+  $("#view").innerHTML = `
+    ${backend.mode === "local" ? `<div class="banner">Demo mode: everything is saved on this phone only. Follow README.md to connect Firebase so you both share one list.</div>` : ""}
+    <div class="card">
+      <label class="f">Your name (shows who added items)</label><input id="myName" value="${esc(me)}" placeholder="e.g. Tyler">
+      <label class="f">Household code (both phones use the same code)</label>
+      <div class="row"><input id="hh" value="${esc(household)}" placeholder="e.g. smith-shop-7421"><button class="btn sm" id="saveHH">Save</button></div>
+      <p class="tiny muted">Treat this code like a password. Anyone with the code and the app link can see and edit your list.</p>
+    </div>
+    <div class="card"><div style="font-weight:700">Prices</div>
+      <p class="small muted">Last refreshed: ${fmtDate(catalogue.updated) || "unknown"} · ${esc(catalogue.area || "")}</p>
+      <p class="tiny muted">${esc(catalogue.note || "")}</p><button class="btn sm" id="reloadPrices">Reload prices</button></div>
+    <div class="card"><div style="font-weight:700">Ask for new items to be price tracked</div>
+      <p class="small muted">Items you added yourself only have prices you type in. Copy this list and send it to Claude to add them to the scheduled price refresh.</p>
+      <button class="btn sm" id="copyTrack" ${custom.length ? "" : "disabled"}>Copy ${custom.length} item${custom.length === 1 ? "" : "s"}</button></div>
+    <div class="card"><div style="font-weight:700">Recipe import</div><p class="small muted">${RECIPE_IMPORT_URL ? "Connected." : "Not set up yet. See README step 5. Pasting recipe text works without it."}</p></div>
+    <button class="btn block" data-tab="list">Back</button>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){ $("#sheetBody").innerHTML = html; $("#sheetBg").style.display = "block"; requestAnimationFrame(() => $("#sheet").classList.add("open")); $("#sheet").scrollTop = 0; }
+function closeSheet(){ $("#sheet").classList.remove("open"); setTimeout(() => { $("#sheetBg").style.display = "none"; }, 220); }
+function spark(hist){
+  if (!hist || hist.length < 2) return "";
+  const w = 120, h = 28, ps = hist.map(x => x.p), mn = Math.min(...ps), mx = Math.max(...ps), r = (mx - mn) || 1;
+  const pts = hist.map((x, i) => `${(i / (hist.length - 1)) * w},${h - 3 - ((x.p - mn) / r) * (h - 6)}`).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${ps.at(-1) > ps[0] ? "#c2620a" : "#2f7a3e"}" stroke-width="2"/></svg>`;
+}
+function optCard(item, o, sel, ch){
+  const h = (item.history || {})[o.id] || [];
+  const prev = h.length > 1 ? h[h.length - 2].p : null;
+  const trend = prev != null && o.price != null ? (o.price > prev ? `▲ up from ${money(prev)}` : o.price < prev ? `▼ down from ${money(prev)}` : "") : "";
+  const meta = [o.unit ? esc(o.unit) : "", o.note ? esc(o.note) : "", o.checked ? "checked " + fmtDate(o.checked) + (o.manual && o.manualBy ? " by " + esc(o.manualBy) : "") : ""].filter(Boolean).join(" · ");
+  return `<div class="opt ${o.id === sel ? "sel" : ""} ${o.price == null ? "na" : ""}" data-pick="${esc(o.id)}">
+    <div class="grow">
+      <div>${optLabel(o)} ${isCheapest(item, o) ? `<span class="tag rec">${priced(item).filter(x => isCheapest(item, x)).length > 1 ? "Equal best price" : "Best price"}</span>` : ""} ${state.prefs[item.id] === o.id ? '<span class="tag pref">Your pick</span>' : ""} ${o.special ? '<span class="tag special">Special</span>' : ""} ${isHalf(o) ? '<span class="tag half">Half price</span>' : ""} ${o.manual ? '<span class="tag manual">Your price</span>' : ""}</div>
+      <div class="small" style="margin-top:4px">${esc(o.product || "")}</div>
+      <div class="tiny muted">${meta}</div>
+      ${trend ? `<div class="tiny" style="color:${trend.startsWith("▲") ? "var(--warn)" : "var(--good)"}">${trend}</div>` : ""}
+      ${spark(h)}
+    </div>
+    <div class="pr">
+      <div class="price" style="font-size:20px">${o.price != null ? money(o.price) : '<span class="muted small">No price</span>'}</div>
+      ${o.was ? `<div class="tiny muted" style="text-decoration:line-through">${money(o.was)}</div>` : ""}
+      <button class="btn sm ghost" data-editprice="${esc(o.id)}" style="margin-top:4px">${o.price == null ? "Enter price" : "Edit"}</button>
+    </div>
+  </div>`;
+}
+function openCompare(itemId){
+  const item = itemById(itemId); if (!item) return;
+  const entry = state.list[itemId];
+  const rec = recommended(item);
+  const sel = (entry && effectiveOpt(item, entry).opt?.id) || rec?.id;
+  const isPref = rec && state.prefs[itemId] === rec.id;
+  const others = STORE_ORDER.filter(storeOn).flatMap(s => item.options.filter(o => o.store === s && o.id !== rec?.id));
+  const off = STORE_ORDER.filter(s => !storeOn(s));
+  openSheet(`
+    <div style="font-weight:800;font-size:19px">${esc(item.name)}</div>
+    <div class="tiny muted">${esc(item.category || "")}${compareMode(item) === "unit" ? " · pack sizes differ, so best price is by unit price" : ""}</div>
+    ${rec ? `<div class="opt-group">${isPref ? "Your pick" : "Recommended (best price)"}</div>${optCard(item, rec, sel)}` : ""}
+    ${others.length ? `<div class="opt-group">Other stores</div>${others.map(o => optCard(item, o, sel)).join("")}` : ""}
+    ${off.length ? `<p class="tiny muted">${off.map(s => STORES[s].name).join(" and ")} hidden because you've turned ${off.length > 1 ? "them" : "it"} off.</p>` : ""}
+    <label class="switch"><input type="checkbox" id="regToggle" ${state.regulars[itemId] ? "checked" : ""}><span><b>Regular item</b><br><span class="tiny muted">Shows in "Add regulars" so you can add it quickly each shop</span></span></label>
+    <label class="switch"><input type="checkbox" id="prefToggle" ${state.prefs[itemId] ? "checked" : ""}><span><b>Always buy my selected one</b><br><span class="tiny muted">Use the option selected above even if another store is cheaper</span></span></label>
+    <div class="row" style="gap:8px">
+      <button class="btn primary grow" id="sheetAdd" data-item="${esc(itemId)}">${entry ? "Update list" : "Add to list"}</button>
+      ${entry ? `<button class="btn" id="sheetRemove" data-item="${esc(itemId)}">Remove</button>` : ""}
+    </div>
+    ${item.custom ? `<button class="btn ghost block danger" id="deleteCustom" data-item="${esc(itemId)}" style="margin-top:8px">Delete this item</button>` : ""}`);
+  $("#sheetBody").dataset.item = itemId;
+  $("#sheetBody").dataset.sel = sel || "";
+}
+/* the question asked after adding an item for the first time */
+function askAfterAdd(itemId){
+  const item = itemById(itemId); const opt = effectiveOpt(item, state.list[itemId]).opt;
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">✓ Added ${esc(item.name)}</div>
+    <p class="small muted" style="margin:6px 0 10px">${opt ? `From ${esc(STORES[opt.store].name)} at ${money(opt.price)}` : ""}</p>
+    <label class="switch"><input type="checkbox" id="askReg"><span><b>Make this a regular item?</b><br><span class="tiny muted">So you can add it in one tap next time</span></span></label>
+    ${opt ? `<label class="switch"><input type="checkbox" id="askPref"><span><b>Always buy it from ${esc(STORES[opt.store].name)}?</b><br><span class="tiny muted">${esc(opt.product)}, even if another store is cheaper</span></span></label>` : ""}
+    <div class="row" style="gap:8px;margin-top:6px"><button class="btn primary grow" id="askDone" data-item="${esc(itemId)}" data-opt="${esc(opt?.id || "")}">Done</button><button class="btn" data-open="${esc(itemId)}">See all prices</button></div>`);
+}
+function openRegulars(){
+  const regs = Object.keys(state.regulars).map(itemById).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">⭐ Regulars</div>
+    <p class="small muted">Tick what you need this shop.</p>
+    <div class="card">${regs.map(it => { const on = !!state.list[it.id]; const o = recommended(it);
+      return `<label class="li" style="cursor:pointer"><input type="checkbox" class="regpick" value="${esc(it.id)}" ${on ? "checked disabled" : "checked"} style="width:22px;height:22px;accent-color:var(--leaf)">
+        <div class="grow"><div>${esc(it.name)}</div><div class="tiny muted">${on ? "Already on the list" : o ? `${esc(STORES[o.store].name)} ${money(o.price)}` : "No price"}</div></div></label>`; }).join("")}</div>
+    <button class="btn primary block" id="addRegs">Add ticked to list</button>
+    <p class="tiny muted" style="margin-top:8px">To remove a regular, open the item and untick "Regular item".</p>`);
+}
+function openCustomForm(){
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">Add your own item</div>
+    <label class="f">Item name</label><input id="cName" placeholder="e.g. Helga's Wholemeal 750g">
+    <label class="f">Category</label><input id="cCat" placeholder="e.g. Bakery" value="Other">
+    ${STORE_ORDER.map(s => `<label class="f">${STORES[s].name} price (optional)</label><input id="cP_${s}" inputmode="decimal" placeholder="$">`).join("")}
+    <div style="height:12px"></div><button class="btn primary block" id="saveCustom">Save and add to list</button>`);
+}
+function openKitchenEdit(id){
+  const k = state.kitchen[id];
+  openSheet(`
+    <div style="font-weight:800;font-size:18px">${esc(k.name)}</div>
+    <label class="f">Kept in</label>
+    <div class="seg">${Object.entries(LOCS).map(([l, v]) => `<button data-kmove="${l}" class="${k.loc === l ? "on" : ""}">${v}</button>`).join("")}</div>
+    <button class="btn primary block" id="kSave" data-id="${esc(id)}">Save</button>
+    <button class="btn ghost block danger" id="kDelete" data-id="${esc(id)}" style="margin-top:6px">Remove from kitchen</button>`);
+  $("#sheetBody").dataset.kloc = k.loc;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button, [data-open], [data-pick], [data-recipe], [data-kedit]"); if (!t || t.disabled) return;
+  const d = t.dataset;
+  if (d.tab){ currentTab = d.tab; closeSheet(); window.scrollTo(0, 0); render(); return; }
+  if (d.go){ currentTab = d.go; closeSheet(); window.scrollTo(0, 0); render(); return; }
+  if (d.store){
+    const turningOff = storeOn(d.store);
+    if (turningOff && enabledStores().length === 1){ toast("Keep at least one store on"); return; }
+    await backend.update({ [`stores.${d.store}`]: turningOff ? false : undefined });
+    toast(`${STORES[d.store].name} ${turningOff ? "turned off" : "turned on"}`); return;
+  }
+  if (d.done){ await toggleDone(d.done); return; }
+  if (d.qty){ await setQty(d.qty, (state.list[d.qty]?.qty || 1) + Number(d.d)); return; }
+  if (d.add){
+    if (state.list[d.add]) { openCompare(d.add); return; }
+    await addToList(d.add);
+    if (!state.regulars[d.add] && !state.asked[d.add]) askAfterAdd(d.add); else toast("Added to list");
+    return;
+  }
+  if (d.cat){ browseCat = d.cat; renderBrowse(); return; }
+  if (d.editprice){
+    e.stopPropagation();
+    const v = prompt("Price in dollars (leave blank to clear your price):", "");
+    if (v === null) return;
+    const n = v.trim() === "" ? null : Number(v.replace(/[^0-9.]/g, ""));
+    if (n !== null && (isNaN(n) || n <= 0)) { toast("That doesn't look like a price"); return; }
+    await setManualPrice(d.editprice, n); openCompare($("#sheetBody").dataset.item); return;
+  }
+  if (d.pick){ document.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === t)); $("#sheetBody").dataset.sel = d.pick; return; }
+  if (d.open){ openCompare(d.open); return; }
+  if (d.recipe){ openRecipe(d.recipe); return; }
+  if (d.serves){ const r = state.recipes[d.serves]; const cur = recipeServes[d.serves] ?? (Number(r.serves) || 1); recipeServes[d.serves] = Math.max(1, cur + Number(d.d)); openRecipe(d.serves); return; }
+  if (d.link !== undefined){ openLinkPicker($("#sheetBody").dataset.recipe, Number(d.link)); return; }
+  if (d.addanyway !== undefined && (d.addanyway || d.addname)){
+    let id = d.addanyway;
+    if (!id){
+      const ex = Object.values(state.custom).find(c => c.name.toLowerCase() === d.addname.toLowerCase());
+      id = ex?.id || "c-" + uid();
+      if (!ex) await backend.update({ [`custom.${id}`]: { id, name: d.addname, category: "From recipes", options: STORE_ORDER.map(s => ({ id: `${s}-${id}`, store: s, product: d.addname, price: null, was: null, unit: "", special: false, note: "", checked: null })), history: {}, by: me || "Someone" } });
+    }
+    await addToList(id); t.textContent = "✓ Added"; t.disabled = true; return;
+  }
+  if (d.addmode){ showAddMode(d.addmode); return; }
+  if (d.loc){ kitchenLoc = d.loc; renderKitchen(); return; }
+  if (d.kstatus){ const k = state.kitchen[d.kstatus]; const next = { have: "low", low: "out", out: "have" }[k.status]; await backend.update({ [`kitchen.${d.kstatus}.status`]: next }); return; }
+  if (d.kedit){ openKitchenEdit(d.kedit); return; }
+  if (d.kmove){ document.querySelectorAll("[data-kmove]").forEach(b => b.classList.toggle("on", b === t)); $("#sheetBody").dataset.kloc = d.kmove; return; }
+
+  switch (t.id){
+    case "sheetAdd": {
+      const id = d.item, sel = $("#sheetBody").dataset.sel;
+      await backend.update({ [`prefs.${id}`]: $("#prefToggle").checked ? sel : undefined, [`regulars.${id}`]: $("#regToggle").checked ? true : undefined, [`asked.${id}`]: true });
+      await addToList(id, sel); closeSheet(); toast("List updated"); return;
+    }
+    case "askDone": {
+      const ch = { [`asked.${d.item}`]: true };
+      if ($("#askReg")?.checked) ch[`regulars.${d.item}`] = true;
+      if ($("#askPref")?.checked && d.opt) ch[`prefs.${d.item}`] = d.opt;
+      await backend.update(ch); closeSheet(); toast("Saved"); return;
+    }
+    case "sheetRemove": await removeFromList(d.item); closeSheet(); toast("Removed"); return;
+    case "deleteCustom": if (!confirm("Delete this item?")) return;
+      await backend.update({ [`custom.${d.item}`]: undefined, [`list.${d.item}`]: undefined, [`regulars.${d.item}`]: undefined, [`prefs.${d.item}`]: undefined }); closeSheet(); return;
+    case "openRegulars": openRegulars(); return;
+    case "addRegs": { const ids = [...document.querySelectorAll(".regpick:checked:not(:disabled)")].map(x => x.value); for (const id of ids) await addToList(id); closeSheet(); toast(`Added ${ids.length} regular${ids.length === 1 ? "" : "s"}`); return; }
+    case "addCustom": openCustomForm(); return;
+    case "saveCustom": {
+      const name = $("#cName").value.trim(); if (!name) { toast("Enter a name"); return; }
+      const id = "c-" + uid();
+      const options = STORE_ORDER.map(s => { const raw = $("#cP_" + s).value.trim(); const p = raw ? Number(raw.replace(/[^0-9.]/g, "")) : null;
+        return { id: `${s}-${id}`, store: s, product: name, price: (p && !isNaN(p)) ? p : null, was: null, unit: "", special: false, note: "", checked: p ? today() : null }; });
+      const history = {}; options.forEach(o => { if (o.price != null) history[o.id] = [{ d: today(), p: o.price }]; });
+      await backend.update({ [`custom.${id}`]: { id, name, category: $("#cCat").value.trim() || "Other", options, history, by: me || "Someone" } });
+      await addToList(id); askAfterAdd(id); return;
+    }
+    case "putAway": {
+      const ch = {}; let n = 0;
+      for (const [id, x] of Object.entries(state.list)){
+        if (!x.done) continue; n++;
+        ch[`list.${id}`] = undefined;
+        const item = itemById(id); const k = kitchenFor(id);
+        if (k) ch[`kitchen.${k.id}.status`] = "have";
+        else { const kid = "k-" + uid(); ch[`kitchen.${kid}`] = { id: kid, name: item?.name || id, itemId: id, loc: defaultLoc(item), status: "have" }; }
+      }
+      await backend.update(ch); toast(`Put ${n} item${n === 1 ? "" : "s"} away in your Kitchen`); return;
+    }
+    case "clearAll": { if (!confirm("Clear the whole list for both of you?")) return; const ch = {}; for (const id of Object.keys(state.list)) ch[`list.${id}`] = undefined; await backend.update(ch); return; }
+    case "newRecipe": openRecipeAdd(); return;
+    case "doImport": {
+      const url = $("#recUrl").value.trim(); if (!/^https?:\/\//i.test(url)) { toast("Paste a full web address"); return; }
+      t.disabled = true; t.textContent = "Importing…";
+      try {
+        const r = await fetch(`${RECIPE_IMPORT_URL}?url=${encodeURIComponent(url)}`, { headers: { "X-App-Key": RECIPE_IMPORT_KEY } });
+        const j = await r.json();
+        if (!r.ok || j.error) throw new Error(j.error || "Import failed");
+        openRecipeEdit({ name: j.name || "", serves: j.serves || 4, ingredients: (j.ingredients || []).map(x => ({ text: x })), steps: j.steps || [], source: url, notes: "" });
+      } catch (err) {
+        t.disabled = false; t.textContent = "Import recipe";
+        toast("Couldn't read that recipe. Try Paste text instead.");
+      }
+      return;
+    }
+    case "doParse": { const txt = $("#recPaste").value; if (!txt.trim()) { toast("Paste a recipe first"); return; } openRecipeEdit(parsePasted(txt)); return; }
+    case "saveRecipe": {
+      const name = $("#eName").value.trim(); if (!name) { toast("Give it a name"); return; }
+      const id = d.id || "r-" + uid();
+      const old = state.recipes[id];
+      const ingredients = $("#eIngs").value.split(/\n/).map(s => s.trim()).filter(Boolean).map(text => ({ text, itemId: old?.ingredients.find(i => i.text === text)?.itemId || null }));
+      const r = { id, name, serves: Number($("#eServes").value) || "", ingredients, steps: $("#eSteps").value.split(/\n/).map(s => s.replace(/^(step\s*)?\d+[\.\):]\s*/i, "").trim()).filter(Boolean), source: $("#eSource").value, notes: $("#eNotes").value.trim(), by: me || "Someone", at: Date.now() };
+      await backend.update({ [`recipes.${id}`]: r }); delete recipeServes[id];
+      currentTab = "recipes"; render(); openRecipe(id); toast("Recipe saved"); return;
+    }
+    case "editRecipe": openRecipeEdit(state.recipes[d.id]); return;
+    case "deleteRecipe": if (!confirm("Delete this recipe?")) return; await backend.update({ [`recipes.${d.id}`]: undefined }); closeSheet(); return;
+    case "recipeToList": await recipeToList(d.id); return;
+    case "saveLink": {
+      const r = state.recipes[d.rid]; const ing = r.ingredients[Number(d.idx)]; const v = $("#linkSel").value;
+      const key = slug(ingName(ing.text));
+      await backend.update({ [`matches.${key}`]: v || undefined, [`recipes.${d.rid}.ingredients`]: r.ingredients.map((x, i) => i === Number(d.idx) ? { ...x, itemId: null } : x) });
+      openRecipe(d.rid); return;
+    }
+    case "kAdd": {
+      const name = $("#kName").value.trim(); if (!name) return;
+      const kid = "k-" + uid(); const m = suggestMatch(ingName(name));
+      await backend.update({ [`kitchen.${kid}`]: { id: kid, name, itemId: m && m.name.toLowerCase().includes(name.toLowerCase().split(" ")[0]) ? m.id : null, loc: kitchenLoc, status: "have" } });
+      return;
+    }
+    case "kNeed": {
+      const need = Object.values(state.kitchen).filter(k => k.status !== "have" && !(k.itemId && state.list[k.itemId]));
+      const ch = {};
+      for (const k of need){
+        if (!k.itemId){
+          const id = "c-" + uid();
+          ch[`custom.${id}`] = { id, name: k.name, category: "From kitchen", options: STORE_ORDER.map(s => ({ id: `${s}-${id}`, store: s, product: k.name, price: null, was: null, unit: "", special: false, note: "", checked: null })), history: {}, by: me || "Someone" };
+          ch[`kitchen.${k.id}.itemId`] = id; k.itemId = id;
+        }
+      }
+      if (Object.keys(ch).length) await backend.update(ch);
+      for (const k of need) await addToList(k.itemId);
+      toast(`Added ${need.length} to the list`); return;
+    }
+    case "kSave": await backend.update({ [`kitchen.${d.id}.loc`]: $("#sheetBody").dataset.kloc }); closeSheet(); return;
+    case "kDelete": await backend.update({ [`kitchen.${d.id}`]: undefined }); closeSheet(); return;
+    case "saveHH": {
+      const v = $("#hh").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+      if (v.length < 6) { toast("Use at least 6 letters or numbers"); return; }
+      lsSet("sc_household", v); location.reload(); return;
+    }
+    case "reloadPrices": await loadCatalogue(); render(); toast("Prices reloaded"); return;
+    case "copyTrack": {
+      const txt = "Please add these items to my Shop Compare price refresh:\n" + Object.values(state.custom).map(c => "- " + c.name).join("\n");
+      try { await navigator.clipboard.writeText(txt); toast("Copied"); } catch { prompt("Copy this:", txt); }
+      return;
+    }
+  }
+});
+$("#sheetBg").addEventListener("click", closeSheet);
+document.addEventListener("change", e => { if (e.target.id === "myName") { me = e.target.value.trim(); lsSet("sc_name", me); toast("Name saved"); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "kName") $("#kAdd").click(); });
+
+/* ---------- start ---------- */
+async function start(){
+  await loadCatalogue();
+  if (FIREBASE_CONFIG){
+    if (!household){
+      currentTab = "settings"; backend = localBackend(); render();
+      $("#view").insertAdjacentHTML("afterbegin", `<div class="banner">Choose a household code and save it to start sharing. Use the same code on your partner's phone.</div>`);
+      return;
+    }
+    try { backend = await firebaseBackend(); }
+    catch (err) { console.error(err); backend = localBackend(); toast("Couldn't connect, using this phone only"); }
+  } else backend = localBackend();
+  render();
+  /* Shared from another app (Android share menu) */
+  const p = new URLSearchParams(location.search);
+  const shared = p.get("url") || ((p.get("text") || "").match(/https?:\/\/\S+/) || [])[0];
+  if (shared){ currentTab = "recipes"; render(); openRecipeAdd(shared); history.replaceState(null, "", location.pathname); }
+}
+start();
+</script>
+</body>
+</html>
